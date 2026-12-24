@@ -1,6 +1,6 @@
 # Changelog — `sithsuwa-website`
 
-Independent Semantic Versioning (`MAJOR.MINOR.PATCH`) following the rules in workspace `AGENTS.md` Section 8.
+Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
 ## [1.0.1] — 2026-12-24
 ### Fixed
