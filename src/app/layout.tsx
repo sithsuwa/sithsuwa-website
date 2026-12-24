@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Source_Serif_4 } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { HOSPITAL_SITE } from '@/config/hospital';
 
@@ -9,9 +9,10 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-sans',
 });
 
-const sourceSerif = Source_Serif_4({
+const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-serif',
 });
 
@@ -92,12 +93,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = buildStructuredData();
 
   return (
-    <html lang="en" className={`${jakarta.variable} ${sourceSerif.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${cormorant.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
