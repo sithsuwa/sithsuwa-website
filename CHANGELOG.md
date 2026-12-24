@@ -2,6 +2,13 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.0] - 2026-12-24
+### Added
+- Expanded `src/config/hospital.ts` with 7 bilingual herbal dispensary products (`SS-001` through `SS-007`), local photo paths, ingredients, usage notes, and editable pricing labels.
+- Added interactive auto-cycling `ProductCarousel` (`#herbal`) with pause-on-hover/focus, `prefers-reduced-motion` support, prev/next/play-pause controls, slide dots, clickable thumbnails, and direct WhatsApp inquiry links.
+- Added dedicated `/shop` page (`src/app/shop/page.tsx`) with category filter tabs, search, bilingual toggle, and a lightweight order inquiry list drawer (WhatsApp and email, no payment gateway required).
+- Added `/shop` to `sitemap.ts` and documented all 6 new product placeholder filenames in `public/assets/README.md`.
+
 ## [1.2.0] - 2026-12-24
 ### Added
 - Saved 12 cohesive local editorial placeholder photographs in `public/assets/` (`hero-sanctuary.jpg`, `panchakarma-shirodhara.jpg`, 6 specialty photos, `product-prathishakthi.jpg`, `doctor-ajith.jpg`, `doctor-lakshmi.jpg`, `branch-matara.jpg`, `branch-katuwana.jpg`) with a drop-in replacement guide at `public/assets/README.md`.

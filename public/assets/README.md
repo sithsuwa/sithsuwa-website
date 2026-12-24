@@ -12,7 +12,13 @@ To replace any image with a real hospital photograph, save the new file using th
 | `treatment-sciatica.jpg` | Landscape 4:3 | Sciatica & joint care card | Warm herbal oil bowl, steam room, or rolled towels in therapy suite |
 | `treatment-herbs-dispensary.jpg` | Landscape 4:3 | Respiratory, skin & digestive card | Real dispensary herb jars, dried roots, and classical preparations |
 | `treatment-fertility.jpg` | Landscape 4:3 | Fertility & pediatric card | Calm botanical still life or gentle consultation room detail |
-| `product-prathishakthi.jpg` | Portrait 4:5 | Prathishakthi Peyawa showcase | Real packaged Prathishakthi Peyawa pouch beside a warm steaming cup and spices |
+| `product-prathishakthi.jpg` | Portrait 3:4 | Carousel & Shop (`SS-001`) | Real packaged Prathishakthi Peyawa pouch beside a warm steaming cup and spices |
+| `product-gotukola-tea.jpg` | Portrait 3:4 | Carousel & Shop (`SS-006`) | Gotu Kola herbal infusion tea beside dried leaves |
+| `product-pinda-oil.jpg` | Portrait 3:4 | Carousel & Shop (`SS-002`) | Replace temp copy with real Pinda Thailaya bottle photo |
+| `product-pain-balm.jpg` | Portrait 3:4 | Carousel & Shop (`SS-003`) | Replace temp copy with real herbal balm jar photo |
+| `product-triphala-churna.jpg` | Portrait 3:4 | Carousel & Shop (`SS-004`) | Replace temp copy with real Triphala Churna pack/bowl photo |
+| `product-kashaya-pack.jpg` | Portrait 3:4 | Carousel & Shop (`SS-005`) | Replace temp copy with real prepared Kashaya herb pack photo |
+| `product-hair-oil.jpg` | Portrait 3:4 | Carousel & Shop (`SS-007`) | Replace temp copy with real Kesha hair oil bottle photo |
 | `doctor-ajith.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. Ajith Upali Ranaweera |
 | `doctor-lakshmi.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. D. P. L. N. Nimalsooriya |
 | `branch-matara.jpg` | Landscape 16:9 | Matara branch card | Exterior photo of Matara Main Hospital & signboard on Elawella Road |

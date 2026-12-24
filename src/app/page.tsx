@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   Phone,
   MessageCircle,
@@ -13,10 +14,10 @@ import {
   ShieldCheck,
   ChevronDown,
   Leaf,
-  Sparkles,
 } from 'lucide-react';
 import { HOSPITAL_SITE, getWhatsAppHref, type BranchScheduleRule } from '@/config/hospital';
 import { PanchakarmaSection } from '@/components/PanchakarmaSection';
+import { ProductCarousel } from '@/components/ProductCarousel';
 
 const WEEKDAY_INDEX: Record<string, number> = {
   Sun: 0,
@@ -116,10 +117,6 @@ export default function HospitalPublicWebsite() {
   const [openMap, setOpenMap] = useState<Record<string, boolean> | null>(null);
   const si = lang === 'si';
   const waHref = getWhatsAppHref(lang);
-  const herbs = HOSPITAL_SITE.featuredProduct.ingredientsEn
-    .split('·')
-    .map((h) => h.trim())
-    .filter(Boolean);
 
   useEffect(() => {
     const compute = () => {
@@ -138,7 +135,7 @@ export default function HospitalPublicWebsite() {
     { href: '#treatments', label: si ? 'ප්‍රතිකාර' : 'Treatments' },
     { href: '#panchakarma', label: si ? 'පංචකර්ම' : 'Panchakarma' },
     { href: '#doctors', label: si ? 'වෛද්‍යවරුන්' : 'Physicians' },
-    { href: '#herbal', label: si ? 'ඖෂධ' : 'Herbal Care' },
+    { href: '/shop', label: si ? 'ඖෂධශාලාව' : 'Shop' },
     { href: '#locations', label: si ? 'ශාඛා' : 'Branches' },
     { href: '#faq', label: si ? 'ප්‍රශ්න' : 'FAQ' },
   ];
@@ -189,17 +186,29 @@ export default function HospitalPublicWebsite() {
             aria-label="Main navigation"
             className="hidden items-center gap-6 text-[13.5px] font-medium text-[var(--site-ink-body)] lg:flex"
           >
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`whitespace-nowrap transition-colors hover:text-[var(--site-accent)] ${
-                  si ? 'sinhala-safe' : ''
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) =>
+              item.href.startsWith('/') ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`whitespace-nowrap transition-colors hover:text-[var(--site-accent)] ${
+                    si ? 'sinhala-safe' : ''
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`whitespace-nowrap transition-colors hover:text-[var(--site-accent)] ${
+                    si ? 'sinhala-safe' : ''
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -249,18 +258,31 @@ export default function HospitalPublicWebsite() {
             className="border-t border-[var(--site-rule)] bg-[var(--site-bg)] px-4 py-3.5 lg:hidden"
           >
             <div className="flex flex-col space-y-1">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium text-[var(--site-ink-body)] hover:bg-[var(--site-bg-soft)] hover:text-[var(--site-accent)] ${
-                    si ? 'sinhala-safe' : ''
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item) =>
+                item.href.startsWith('/') ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`rounded-lg px-3 py-2 text-sm font-medium text-[var(--site-ink-body)] hover:bg-[var(--site-bg-soft)] hover:text-[var(--site-accent)] ${
+                      si ? 'sinhala-safe' : ''
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`rounded-lg px-3 py-2 text-sm font-medium text-[var(--site-ink-body)] hover:bg-[var(--site-bg-soft)] hover:text-[var(--site-accent)] ${
+                      si ? 'sinhala-safe' : ''
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
               <a
                 href={HOSPITAL_SITE.phoneHref}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-[var(--site-btn-radius)] bg-[var(--site-accent)] px-4 py-2.5 text-sm font-semibold text-white"
@@ -625,126 +647,8 @@ export default function HospitalPublicWebsite() {
           </div>
         </section>
 
-        {/* Signature Herbal Formulation Spotlight */}
-        <section
-          id="herbal"
-          className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12"
-        >
-          <Reveal>
-            <div
-              className="relative grid overflow-hidden rounded-[1.25rem] text-white shadow-[0_26px_64px_-22px_rgba(9,45,29,0.5)] lg:grid-cols-[0.82fr_1.18fr_0.58fr]"
-              style={{
-                background:
-                  'linear-gradient(145deg, var(--site-hero-bg) 0%, #072317 70%, var(--site-hero-deep) 100%)',
-              }}
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[340px]">
-                <img
-                  src={HOSPITAL_SITE.featuredProduct.image}
-                  alt={si ? HOSPITAL_SITE.featuredProduct.nameSi : HOSPITAL_SITE.featuredProduct.nameEn}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#051d13]/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#092d1d]/70"
-                />
-              </div>
-
-              <div className="relative flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-                <div
-                  className={`inline-flex items-center gap-2 rounded-full border border-[var(--site-gold)]/35 bg-white/[0.05] px-3 py-1 text-xs font-medium text-[var(--site-gold-light)] ${
-                    si ? 'sinhala-safe' : ''
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{si ? 'සිත්සුව ඖෂධීය නිෂ්පාදන' : 'Signature Herbal Formulation'}</span>
-                </div>
-
-                <h2
-                  className={`mt-4 text-white ${
-                    si
-                      ? 'sinhala-display text-[2rem] font-semibold'
-                      : 'font-editorial text-[2.5rem] font-semibold leading-[1.08] sm:text-[3.2rem]'
-                  }`}
-                >
-                  {si ? HOSPITAL_SITE.featuredProduct.nameSi : HOSPITAL_SITE.featuredProduct.nameEn}
-                </h2>
-                <div
-                  className={`mt-1.5 text-base text-[var(--site-gold-light)]/90 ${
-                    si ? 'font-editorial italic text-lg' : 'sinhala-display'
-                  }`}
-                >
-                  {si ? HOSPITAL_SITE.featuredProduct.nameEn : HOSPITAL_SITE.featuredProduct.nameSi}
-                </div>
-
-                <p
-                  className={`mt-5 max-w-[56ch] text-sm leading-relaxed text-emerald-50/88 sm:text-[15.5px] ${
-                    si ? 'sinhala-safe leading-[1.7]' : ''
-                  }`}
-                >
-                  {si
-                    ? HOSPITAL_SITE.featuredProduct.descSi
-                    : HOSPITAL_SITE.featuredProduct.descEn}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {herbs.map((herb) => (
-                    <span
-                      key={herb}
-                      className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-emerald-100/90"
-                    >
-                      {herb}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative flex flex-col items-center justify-center border-t border-white/12 bg-[var(--site-hero-deep)]/75 p-8 text-center lg:border-t-0 lg:border-l lg:p-11">
-                <div
-                  className={`text-xs font-medium text-[var(--site-gold-light)]/85 ${
-                    si ? 'sinhala-safe' : 'tracking-[0.08em] uppercase'
-                  }`}
-                >
-                  {si ? 'පැකට්ටුවක මිල' : 'Per pouch'}
-                </div>
-                <div className="mt-2 font-editorial text-5xl font-semibold text-white">
-                  {HOSPITAL_SITE.featuredProduct.priceLkr}
-                </div>
-                <div className="my-4 h-px w-12 bg-[var(--site-gold)]/55" aria-hidden="true" />
-                <div
-                  className={`text-xs text-emerald-100/75 ${si ? 'sinhala-safe' : ''}`}
-                >
-                  {si
-                    ? 'මාතර සහ කටුවන ශාඛාවලින් ලබාගත හැක'
-                    : 'Available directly at our dispensaries'}
-                </div>
-                <div className="mt-7 flex w-full max-w-[220px] flex-col gap-2.5">
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ws-interactive inline-flex items-center justify-center gap-2 rounded-[var(--site-btn-radius)] bg-[var(--site-accent-leaf)] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-95"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className={si ? 'sinhala-safe' : ''}>
-                      {si ? 'WhatsApp විමසන්න' : 'Inquire on WhatsApp'}
-                    </span>
-                  </a>
-                  <a
-                    href={HOSPITAL_SITE.phoneHref}
-                    className="ws-interactive inline-flex items-center justify-center gap-2 rounded-[var(--site-btn-radius)] border border-white/25 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
-                  >
-                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className={si ? 'sinhala-safe' : ''}>
-                      {si ? 'දුරකථනයෙන් අමතන්න' : 'Call Dispensary'}
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </section>
+        {/* Herbal Formulations Auto-Cycling Slideshow Carousel */}
+        <ProductCarousel lang={lang} />
 
         {/* Branches & Hours */}
         <section

@@ -36,6 +36,27 @@ export interface PanchakarmaPackage {
   featured?: boolean;
 }
 
+export type ProductCategory = 'immunity' | 'oils' | 'powders' | 'decoctions';
+
+export interface HerbalProduct {
+  id: string;
+  sku: string;
+  category: ProductCategory;
+  nameEn: string;
+  nameSi: string;
+  unitEn: string;
+  unitSi: string;
+  priceLabelEn: string;
+  priceLabelSi: string;
+  image: string;
+  shortDescEn: string;
+  shortDescSi: string;
+  ingredientsEn: string[];
+  usageEn: string;
+  usageSi: string;
+  featured?: boolean;
+}
+
 export const HOSPITAL_SITE = {
   siteUrl: 'https://sithsuwa.com',
   timezone: 'Asia/Colombo',
@@ -344,6 +365,142 @@ export const HOSPITAL_SITE = {
       'සෙම්ප්‍රතිශ්‍යාව, උණ, හිසරදය, කැස්ස, උගුරේ අපහසුතා සහ පීනස සඳහා සිත්සුව විශේෂ ඖෂධීය පානය.',
     ingredientsEn: 'Coriander · Ginger · Thippili · Heen Araththa · Pathpadagam · Vishnukranthiya · Veniwelgeta',
   },
+  products: [
+    {
+      id: 'prathishakthi-peyawa',
+      sku: 'SS-001',
+      category: 'immunity',
+      nameEn: 'Prathishakthi Peyawa',
+      nameSi: 'ප්‍රතිශක්ති පේයාව',
+      unitEn: 'Per pouch',
+      unitSi: 'පැකට්ටුවක මිල',
+      priceLabelEn: 'Rs. 70 /-',
+      priceLabelSi: 'රු. 70 /-',
+      image: '/assets/product-prathishakthi.jpg',
+      shortDescEn:
+        "Sithsuwa's signature packaged herbal immunity brew for cold, fever, headache, cough, throat discomfort, and sinusitis (Peenasa).",
+      shortDescSi:
+        'සෙම්ප්‍රතිශ්‍යාව, උණ, හිසරදය, කැස්ස, උගුරේ අපහසුතා සහ පීනස සඳහා සිත්සුව විශේෂ ඖෂධීය පානය.',
+      ingredientsEn: ['Coriander', 'Ginger', 'Thippili', 'Heen Araththa', 'Pathpadagam', 'Vishnukranthiya', 'Veniwelgeta'],
+      usageEn: 'Simmer one pouch in warm water and drink hot once or twice daily.',
+      usageSi: 'පැකට්ටුවක් උණු වතුරේ තම්බා දිනකට වරක් හෝ දෙවරක් උණුසුම්ව පානය කරන්න.',
+      featured: true,
+    },
+    {
+      id: 'pinda-thailaya',
+      sku: 'SS-002',
+      category: 'oils',
+      nameEn: 'Classical Pinda Thailaya',
+      nameSi: 'පිණ්ඩ තෛලය',
+      unitEn: 'Bottle (100 ml / 200 ml)',
+      unitSi: 'බෝතලය (100 ml / 200 ml)',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-pinda-oil.jpg',
+      shortDescEn:
+        'Traditional cooling herbal oil used for soothing joint stiffness, burning sensations, and gentle daily Abhyanga massage.',
+      shortDescSi:
+        'සන්ධි වේදනා, දැවිල්ල සහ තෛල අභ්‍යංග සම්බාහන සඳහා භාවිත කරන සාම්ප්‍රදායික ඖෂධීය තෛලය.',
+      ingredientsEn: ['Sesame oil', 'Manjistha', 'Sariva', 'Beeswax', 'Resin herbs'],
+      usageEn: 'Warm slightly and apply externally to affected joints or as advised by physician.',
+      usageSi: 'මඳක් රත් කර වෛද්‍ය උපදෙස් අනුව බාහිරව ආලේප කරන්න.',
+    },
+    {
+      id: 'vedana-herbal-balm',
+      sku: 'SS-003',
+      category: 'oils',
+      nameEn: 'Herbal Comfort Balm',
+      nameSi: 'ඖෂධීය වේදනා නාශක ආලේපය',
+      unitEn: 'Glass jar',
+      unitSi: 'වීදුරු බඳුන',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-pain-balm.jpg',
+      shortDescEn:
+        'Concentrated warming balm prepared with traditional spices and essential botanicals for neck tension, back ache, and fatigue.',
+      shortDescSi:
+        'ගෙල, කොන්ද සහ මස්පිඬු වේදනා මෙන්ම වෙහෙස සමනය කිරීමට සකස් කළ ඖෂධීය ආලේපය.',
+      ingredientsEn: ['Eucalyptus', 'Cinnamon leaf', 'Clove oil', 'Camphor', 'Beeswax'],
+      usageEn: 'Massage a small amount gently onto unbroken skin when needed.',
+      usageSi: 'අවශ්‍ය විට ස්වල්පයක් ගෙන තුවාල නොවූ සම මත මෘදුව ආලේප කරන්න.',
+    },
+    {
+      id: 'triphala-churna',
+      sku: 'SS-004',
+      category: 'powders',
+      nameEn: 'Triphala Churna',
+      nameSi: 'ත්‍රිඵලා චූර්ණය',
+      unitEn: 'Herbal pack',
+      unitSi: 'ඖෂධ පැකට්ටුව',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-triphala-churna.jpg',
+      shortDescEn:
+        'Time-honored three-fruit botanical powder supporting healthy digestion, gentle cleansing, and daily balance.',
+      shortDescSi:
+        'ආහාර ජීර්ණය, ශරීර ශෝධනය සහ දෛනික සෞඛ්‍ය සමතුලිතතාව සඳහා පාරම්පරික ත්‍රිඵලා චූර්ණය.',
+      ingredientsEn: ['Nelli (Amla)', 'Aralu (Haritaki)', 'Bulu (Bibhitaki)'],
+      usageEn: 'Take as directed by an Ayurvedic physician, usually with warm water.',
+      usageSi: 'ආයුර්වේද වෛද්‍ය උපදෙස් අනුව බොහෝ විට උණු වතුර සමඟ ලබාගන්න.',
+    },
+    {
+      id: 'classical-kashaya-pack',
+      sku: 'SS-005',
+      category: 'decoctions',
+      nameEn: 'Prepared Kashaya Decoction Packs',
+      nameSi: 'සාම්ප්‍රදායික කෂාය පැකට්',
+      unitEn: 'Custom course pack',
+      unitSi: 'ප්‍රතිකාර පැකට්ටුව',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-kashaya-pack.jpg',
+      shortDescEn:
+        'Freshly measured raw herb decoction bundles prepared to order for respiratory, digestive, skin, and joint care.',
+      shortDescSi:
+        'පීනස, ආහාර ජීර්ණ, චර්ම සහ සන්ධි රෝග සඳහා නැවුම්ව කිරා සකස් කරන කෂාය පැකට්.',
+      ingredientsEn: ['Measured roots', 'Medicinal barks', 'Dried stems & seeds'],
+      usageEn: 'Boil according to the physician dosage instructions written on your pack.',
+      usageSi: 'පැකට්ටුවේ සඳහන් වෛද්‍ය උපදෙස් අනුව කෂාය සාදා පානය කරන්න.',
+    },
+    {
+      id: 'gotukola-herbal-tea',
+      sku: 'SS-006',
+      category: 'immunity',
+      nameEn: 'Gotu Kola & Wellness Infusion',
+      nameSi: 'ගොටුකොළ ඖෂධීය තේ පානය',
+      unitEn: 'Herbal pouch',
+      unitSi: 'ඖෂධ පැකට්ටුව',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-gotukola-tea.jpg',
+      shortDescEn:
+        'Refreshing caffeine-free botanical leaf infusion supporting calm focus, clarity, and everyday vitality.',
+      shortDescSi:
+        'නිසල මනසක්, ප්‍රබෝධය සහ දෛනික ජීව ශක්තිය සඳහා කැෆේන් රහිත ඖෂධීය පානය.',
+      ingredientsEn: ['Dried Gotu Kola', 'Lemongrass', 'Coriander note'],
+      usageEn: 'Steep in freshly boiled water for 5 minutes and enjoy warm.',
+      usageSi: 'උතුරන වතුරේ මිනිත්තු 5 ක් තම්බා උණුසුම්ව පානය කරන්න.',
+    },
+    {
+      id: 'kesha-hair-oil',
+      sku: 'SS-007',
+      category: 'oils',
+      nameEn: 'Kesha Botanical Hair Oil',
+      nameSi: 'කේශ සංරක්ෂණ ඖෂධීය තෛලය',
+      unitEn: 'Bottle (100 ml)',
+      unitSi: 'බෝතලය (100 ml)',
+      priceLabelEn: 'Ask for price',
+      priceLabelSi: 'මිල විමසන්න',
+      image: '/assets/product-hair-oil.jpg',
+      shortDescEn:
+        'Nourishing coconut-based scalp oil infused with cooling Sri Lankan leaves and blossoms for strong, healthy hair.',
+      shortDescSi:
+        'හිසකෙස් ශක්තිමත් කිරීමට සහ හිස්කබල සිසිල් කිරීමට ස්වාභාවික ශාකසාර යෙදූ තෛලය.',
+      ingredientsEn: ['Virgin coconut oil', 'Curry leaves', 'Hibiscus blossom', 'Brahmi'],
+      usageEn: 'Massage gently into scalp 30 minutes before bathing, 2 to 3 times weekly.',
+      usageSi: 'ස්නානය කිරීමට මිනිත්තු 30 කට පෙර සතියකට දෙතුන් වරක් හිස්කබලේ ආලේප කරන්න.',
+    },
+  ] as HerbalProduct[],
   faqs: [
     {
       qEn: 'Do I need an appointment before visiting?',
