@@ -6,8 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageCircle,
-  Pause,
-  Play,
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
@@ -17,24 +15,14 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
   const si = lang === 'si';
   const items = HOSPITAL_SITE.products;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const listener = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', listener);
-    return () => mq.removeEventListener('change', listener);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reducedMotion || items.length <= 1) return;
+    if (items.length <= 1) return;
     const timer = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % items.length);
-    }, 5500);
+    }, 4800);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, items.length]);
+  }, [index, items.length]);
 
   const active = items[index];
   const goPrev = () => setIndex((prev) => (prev - 1 + items.length) % items.length);
@@ -52,10 +40,6 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
       aria-roledescription="carousel"
       aria-label={si ? 'සිත්සුව ඖෂධීය නිෂ්පාදන' : 'Herbal Formulations Showcase'}
       className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -86,7 +70,7 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
         </Link>
       </div>
 
-      {/* Main Spotlight Carousel Card */}
+      {/* Main Spotlight Carousel Card with Smooth Crossfade Stack */}
       <div
         className="relative grid overflow-hidden rounded-[1.25rem] text-white shadow-[0_26px_64px_-22px_rgba(9,45,29,0.5)] lg:grid-cols-[0.86fr_1.14fr_0.58fr]"
         style={{
@@ -94,14 +78,19 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
             'linear-gradient(145deg, var(--site-hero-bg) 0%, #072317 70%, var(--site-hero-deep) 100%)',
         }}
       >
-        {/* Product Image */}
+        {/* Crossfading Stacked Product Photos */}
         <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[380px]">
-          <img
-            key={active.id}
-            src={active.image}
-            alt={si ? active.nameSi : active.nameEn}
-            className="h-full w-full object-cover transition-opacity duration-500"
-          />
+          {items.map((item, i) => (
+            <img
+              key={item.id}
+              src={item.image}
+              alt={si ? item.nameSi : item.nameEn}
+              aria-hidden={i !== index}
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+                i === index ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
+              }`}
+            />
+          ))}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#051d13]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#092d1d]/75"
@@ -112,7 +101,10 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
         </div>
 
         {/* Product Details */}
-        <div className="relative flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+        <div
+          key={active.id}
+          className="ws-hero-enter relative flex flex-col justify-center p-7 sm:p-10 lg:p-12"
+        >
           <div
             className={`inline-flex w-fit items-center gap-2 rounded-full border border-[var(--site-gold)]/35 bg-white/[0.05] px-3 py-1 text-xs font-medium text-[var(--site-gold-light)] ${
               si ? 'sinhala-safe' : ''
@@ -209,7 +201,7 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
         </div>
       </div>
 
-      {/* Controls: Prev / Dots / Play-Pause / Next */}
+      {/* Minimal Navigation Controls (Prev / Dots / Next) */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <button
@@ -228,19 +220,6 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}
-            className="ws-interactive inline-flex h-10 items-center gap-1.5 rounded-full border border-[var(--site-rule)] bg-white px-3.5 text-xs font-semibold text-[var(--site-ink-body)] hover:border-[var(--site-gold)]"
-          >
-            {paused ? (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-            <span>{paused ? 'Play' : 'Pause'}</span>
-          </button>
         </div>
 
         <div className="flex items-center gap-2" role="tablist" aria-label="Select product slide">
@@ -252,7 +231,7 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
               aria-selected={i === index}
               aria-label={`Show ${item.nameEn}`}
               onClick={() => setIndex(i)}
-              className={`h-2.5 rounded-full transition-all ${
+              className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === index
                   ? 'w-8 bg-[var(--site-accent)]'
                   : 'w-2.5 bg-[var(--site-rule)] hover:bg-[var(--site-gold)]'
@@ -262,7 +241,7 @@ export function ProductCarousel({ lang }: { lang: 'en' | 'si' }) {
         </div>
       </div>
 
-      {/* Quick Clickable Thumbnail Strip */}
+      {/* Clickable Thumbnail Strip */}
       <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
         {items.map((item, i) => (
           <button

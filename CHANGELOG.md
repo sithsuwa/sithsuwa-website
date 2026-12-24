@@ -2,6 +2,10 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.1] - 2026-12-24
+### Improved
+- Removed the Play/Pause button from `ProductCarousel` so the herbal product slideshow advances continuously and smoothly every `4.8s` with stacked crossfade image transitions (`scale-[1.03]` / `opacity` over `700ms`) and gentle text entrance (`ws-hero-enter`). Manual clicks reset the timer cleanly so slides never double-jump.
+
 ## [1.3.0] - 2026-12-24
 ### Added
 - Expanded `src/config/hospital.ts` with 7 bilingual herbal dispensary products (`SS-001` through `SS-007`), local photo paths, ingredients, usage notes, and editable pricing labels.
