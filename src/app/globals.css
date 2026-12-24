@@ -34,10 +34,15 @@
   --site-ink-muted: var(--ws-ink-600);
   --site-rule: var(--ws-rule-200);
 
-  /* Layer 3: Component tokens */
+  /* Layer 3: Component, Fluid Layout & Motion tokens */
   --site-btn-radius: 0.5rem;
-  --site-section-max: 72rem;
+  --site-section-max: clamp(72rem, 88vw, 96rem);
+  --site-section-py: clamp(3.5rem, 5.5vw, 5.5rem);
   --font-sinhala: 'Noto Sans Sinhala', sans-serif;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
 }
 
 * {
@@ -60,6 +65,32 @@ body {
   overflow-x: hidden;
 }
 
+/* Touchscreen & pointer responsiveness */
+a,
+button,
+summary,
+input,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  header button,
+  header a[href^="tel:"],
+  main a[href^="tel:"],
+  main a[href^="https://wa.me"],
+  main a[href^="https://www.google.com/maps"],
+  #mobile-site-menu a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  summary {
+    min-height: 48px;
+  }
+}
+
 .font-editorial {
   font-family: var(--font-serif), var(--font-sinhala), Georgia, serif;
 }
@@ -68,6 +99,34 @@ body {
 .sinhala-safe {
   letter-spacing: 0 !important;
   font-family: var(--font-sinhala), var(--font-sans), sans-serif;
+}
+
+@keyframes wsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > .ws-faq-body {
+  animation: wsReveal var(--dur-base) var(--ease-standard);
+}
+
+.ws-interactive {
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.ws-interactive:active {
+  transform: scale(0.98);
 }
 
 :focus-visible {

@@ -2,6 +2,10 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.2] — 2026-12-24
+### Improved
+- Fluid widescreen container (`clamp(72rem, 88vw, 96rem)`) and section vertical padding (`clamp(3.5rem, 5.5vw, 5.5rem)`), balanced `xl:grid-cols-3` specialties grid, aligned branch card action bars, unified motion tokens with smooth FAQ accordion reveal, and `44px+` touch targets on coarse pointers.
+
 ## [1.0.1] — 2026-12-24
 ### Fixed
 - Loaded `Noto Sans Sinhala` via Google Fonts stylesheet (`display=swap`) instead of `next/font/google` to fix the Next.js 15 Vercel production build error (`8a60c6b`).

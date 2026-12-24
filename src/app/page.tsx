@@ -90,7 +90,7 @@ export default function HospitalPublicWebsite() {
 
       {/* Clean Sticky Header — Zero internal system links */}
       <header className="sticky top-0 z-30 border-b border-[var(--site-rule)] bg-white/95 shadow-[0_1px_3px_rgba(8,30,21,0.04)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-[var(--site-section-max)] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-[var(--site-section-max)] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-10 2xl:px-12">
           <a href="#" className="flex min-w-0 items-center gap-2.5 lg:shrink-0 lg:gap-3">
             <img
               src={HOSPITAL_SITE.emblemLogo}
@@ -195,7 +195,7 @@ export default function HospitalPublicWebsite() {
       <main id="main-content">
         {/* Heritage Sanctuary Hero */}
         <section className="relative overflow-hidden bg-[var(--site-hero-bg)] text-white">
-          <div className="mx-auto grid max-w-[var(--site-section-max)] items-center gap-10 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:pt-20 lg:pb-24">
+          <div className="mx-auto grid max-w-[var(--site-section-max)] items-center gap-10 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:px-10 lg:pt-20 lg:pb-24 2xl:gap-16 2xl:px-12 2xl:pt-24 2xl:pb-28">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-200">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#5fd174]" aria-hidden="true" />
@@ -275,8 +275,8 @@ export default function HospitalPublicWebsite() {
           </svg>
         </section>
 
-        {/* Clinical Specialties — Editorial Ruled Grid (No Generic SaaS Cards) */}
-        <section id="treatments" className="mx-auto max-w-[var(--site-section-max)] px-4 py-16 sm:px-6 lg:py-20">
+        {/* Clinical Specialties — Editorial Ruled Grid (scales 1 -> 2 -> 3 cols on wide displays) */}
+        <section id="treatments" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-2xl">
             <h2
               className={`text-2xl font-semibold tracking-tight text-[var(--site-ink)] sm:text-4xl ${
@@ -294,7 +294,7 @@ export default function HospitalPublicWebsite() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-x-12 md:grid-cols-2">
+          <div className="mt-10 grid gap-x-10 md:grid-cols-2 xl:grid-cols-3 2xl:gap-x-14">
             {HOSPITAL_SITE.specialties.map((sp) => (
               <article
                 key={sp.en}
@@ -319,7 +319,7 @@ export default function HospitalPublicWebsite() {
 
         {/* Consultant Physicians */}
         <section id="doctors" className="border-y border-[var(--site-rule)] bg-[var(--site-surface)]">
-          <div className="mx-auto max-w-[var(--site-section-max)] px-4 py-16 sm:px-6 lg:py-20">
+          <div className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
             <h2
               className={`text-2xl font-semibold tracking-tight text-[var(--site-ink)] sm:text-4xl ${
                 si ? 'sinhala-safe leading-[1.35]' : 'font-editorial'
@@ -354,7 +354,7 @@ export default function HospitalPublicWebsite() {
         </section>
 
         {/* Single Bold Focal Band: Signature Herbal Formulation */}
-        <section id="herbal" className="mx-auto max-w-[var(--site-section-max)] px-4 py-16 sm:px-6 lg:py-20">
+        <section id="herbal" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
           <div className="grid overflow-hidden rounded-2xl bg-[var(--site-hero-bg)] text-white lg:grid-cols-[1.45fr_0.55fr]">
             <div className="p-7 sm:p-10 lg:p-12">
               <div className="text-xs font-semibold text-emerald-200 sinhala-safe">
@@ -416,7 +416,7 @@ export default function HospitalPublicWebsite() {
 
         {/* Branches & Hours */}
         <section id="locations" className="border-t border-[var(--site-rule)] bg-[var(--site-surface)]">
-          <div className="mx-auto max-w-[var(--site-section-max)] px-4 py-16 sm:px-6 lg:py-20">
+          <div className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
             <h2
               className={`text-2xl font-semibold tracking-tight text-[var(--site-ink)] sm:text-4xl ${
                 si ? 'sinhala-safe leading-[1.35]' : 'font-editorial'
@@ -425,7 +425,7 @@ export default function HospitalPublicWebsite() {
               {si ? 'මාතර ප්‍රධාන රෝහල සහ කටුවන ශාඛාව' : 'Locations & Clinic Hours'}
             </h2>
 
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
+            <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2 lg:gap-8">
               {HOSPITAL_SITE.branches.map((br) => {
                 const isOpen = openMap ? openMap[br.code] : null;
                 return (
@@ -485,7 +485,7 @@ export default function HospitalPublicWebsite() {
                       </p>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap gap-2.5">
+                    <div className="mt-auto flex flex-wrap gap-2.5 pt-6">
                       <a
                         href={HOSPITAL_SITE.phoneHref}
                         className="inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] bg-[var(--site-accent)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--site-accent-hover)]"
@@ -519,7 +519,7 @@ export default function HospitalPublicWebsite() {
         </section>
 
         {/* Frequently Asked Questions — Clean Ruled Editorial Accordion */}
-        <section id="faq" className="mx-auto max-w-[var(--site-section-max)] px-4 py-16 sm:px-6 lg:py-20">
+        <section id="faq" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-2xl">
             <h2
               className={`text-2xl font-semibold tracking-tight text-[var(--site-ink)] sm:text-4xl ${
@@ -534,16 +534,16 @@ export default function HospitalPublicWebsite() {
             {HOSPITAL_SITE.faqs.map((faq) => (
               <details
                 key={faq.qEn}
-                className="group border-b border-[var(--site-rule)] py-5"
+                className="group border-b border-[var(--site-rule)] py-4 sm:py-5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-[var(--site-ink)] transition-colors hover:text-[var(--site-accent)] sm:text-lg sinhala-safe [&::-webkit-details-marker]:hidden">
+                <summary className="ws-interactive flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold text-[var(--site-ink)] hover:text-[var(--site-accent)] sm:text-lg sinhala-safe [&::-webkit-details-marker]:hidden">
                   <span>{si ? faq.qSi : faq.qEn}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[var(--site-accent)] transition-transform duration-200 group-open:rotate-180"
+                    className="h-4 w-4 shrink-0 text-[var(--site-accent)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-standard)] group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-3 max-w-[66ch] text-sm leading-relaxed text-[var(--site-ink-body)] sm:text-base sinhala-safe">
+                <p className="ws-faq-body mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--site-ink-body)] sm:text-base sinhala-safe">
                   {si ? faq.aSi : faq.aEn}
                 </p>
               </details>
@@ -554,7 +554,7 @@ export default function HospitalPublicWebsite() {
 
       {/* Quiet Public Footer — Strictly public info, zero internal ERP reference */}
       <footer className="bg-[var(--site-hero-deep)] py-10 text-emerald-100">
-        <div className="mx-auto flex max-w-[var(--site-section-max)] flex-wrap items-center justify-between gap-4 px-4 text-xs sm:px-6">
+        <div className="mx-auto flex max-w-[var(--site-section-max)] flex-wrap items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-10 2xl:px-12">
           <div>
             <div className="font-semibold text-white sinhala-safe">
               {si ? HOSPITAL_SITE.nameSi : HOSPITAL_SITE.nameEn}
