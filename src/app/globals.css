@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+ * Three-Layer Design Tokens — Public Hospital Website
+ * Layer 1 (Primitive) -> Layer 2 (Semantic) -> Layer 3 (Component)
+ */
+:root {
+  /* Layer 1: Primitive palette */
+  --ws-green-950: #062816;
+  --ws-green-900: #08341e;
+  --ws-green-800: #0b5b34;
+  --ws-green-700: #0e6f3f;
+  --ws-leaf-600: #2d9841;
+  --ws-linen-50: #f8f7f2;
+  --ws-linen-100: #efeee6;
+  --ws-white: #ffffff;
+  --ws-ink-950: #112219;
+  --ws-ink-700: #2c4036;
+  --ws-ink-600: #4c5f54;
+  --ws-rule-200: #d6dfd8;
+  --ws-emerald-100: #ddf0e4;
+
+  /* Layer 2: Semantic tokens */
+  --site-bg: var(--ws-linen-50);
+  --site-surface: var(--ws-white);
+  --site-hero-bg: var(--ws-green-900);
+  --site-hero-deep: var(--ws-green-950);
+  --site-accent: var(--ws-green-800);
+  --site-accent-hover: var(--ws-green-700);
+  --site-accent-leaf: var(--ws-leaf-600);
+  --site-accent-soft: var(--ws-emerald-100);
+  --site-ink: var(--ws-ink-950);
+  --site-ink-body: var(--ws-ink-700);
+  --site-ink-muted: var(--ws-ink-600);
+  --site-rule: var(--ws-rule-200);
+
+  /* Layer 3: Component tokens */
+  --site-btn-radius: 0.5rem;
+  --site-section-max: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font-family: var(--font-sans), var(--font-sinhala), 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), var(--font-sinhala), Georgia, serif;
+}
+
+/* Sinhala shaping safety: never apply letter-spacing to Sinhala script */
+.sinhala-safe {
+  letter-spacing: 0 !important;
+  font-family: var(--font-sinhala), var(--font-sans), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
