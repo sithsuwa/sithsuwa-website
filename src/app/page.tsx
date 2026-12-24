@@ -7,7 +7,6 @@ import {
   MapPin,
   Clock,
   Stethoscope,
-  Leaf,
   Menu,
   X,
   ExternalLink,
@@ -88,7 +87,7 @@ export default function HospitalPublicWebsite() {
         {si ? 'ප්‍රධාන අන්තර්ගතයට යන්න' : 'Skip to main content'}
       </a>
 
-      {/* Clean Sticky Header — Zero internal system links */}
+      {/* Clean Sticky Header - Zero internal system links */}
       <header className="sticky top-0 z-30 border-b border-[var(--site-rule)] bg-white/95 shadow-[0_1px_3px_rgba(8,30,21,0.04)] backdrop-blur-md">
         <div className="mx-auto flex max-w-[var(--site-section-max)] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-10 2xl:px-12">
           <a href="#" className="flex min-w-0 items-center gap-2.5 lg:shrink-0 lg:gap-3">
@@ -195,15 +194,24 @@ export default function HospitalPublicWebsite() {
       <main id="main-content">
         {/* Heritage Sanctuary Hero */}
         <section className="relative overflow-hidden bg-[var(--site-hero-bg)] text-white">
-          <div className="mx-auto grid max-w-[var(--site-section-max)] items-center gap-10 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:px-10 lg:pt-20 lg:pb-24 2xl:gap-16 2xl:px-12 2xl:pt-24 2xl:pb-28">
+          {/* Subtle atmospheric botanical illumination */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 right-0 h-[520px] w-[520px] rounded-full opacity-25"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(95, 209, 116, 0.32) 0%, rgba(8, 52, 30, 0) 70%)',
+            }}
+          />
+          <div className="relative mx-auto grid max-w-[var(--site-section-max)] items-center gap-10 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:px-10 lg:pt-20 lg:pb-24 2xl:gap-16 2xl:px-12 2xl:pt-24 2xl:pb-28">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-200">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#5fd174]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/20 bg-white/[0.06] px-3 py-1 text-xs font-medium text-emerald-100">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#5fd174]" aria-hidden="true" />
                 <span>{HOSPITAL_SITE.registrationNo}</span>
               </div>
 
               <h1
-                className={`mt-4 text-3xl font-semibold leading-[1.15] tracking-tight sm:text-5xl ${
+                className={`mt-5 text-3xl font-semibold leading-[1.12] tracking-tight sm:text-5xl 2xl:text-[54px] ${
                   si ? 'sinhala-safe leading-[1.3]' : 'font-editorial'
                 }`}
               >
@@ -221,7 +229,7 @@ export default function HospitalPublicWebsite() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={HOSPITAL_SITE.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] bg-white px-5 py-3 text-sm font-bold text-[var(--site-hero-bg)] transition hover:bg-emerald-50"
+                  className="ws-interactive inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] bg-white px-5 py-3 text-sm font-bold text-[var(--site-hero-bg)] shadow-[0_6px_18px_rgba(4,24,14,0.22)] hover:bg-emerald-50"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span className="sinhala-safe">
@@ -232,14 +240,14 @@ export default function HospitalPublicWebsite() {
                   href={waHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] bg-[var(--site-accent-leaf)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#258237]"
+                  className="ws-interactive inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] bg-[var(--site-accent-leaf)] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(4,24,14,0.18)] hover:bg-[#258237]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span className="sinhala-safe">{si ? 'WhatsApp' : 'WhatsApp'}</span>
                 </a>
                 <a
                   href="#locations"
-                  className="inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  className="ws-interactive inline-flex items-center gap-2 rounded-[var(--site-btn-radius)] border border-white/30 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span className="sinhala-safe">
@@ -250,12 +258,14 @@ export default function HospitalPublicWebsite() {
             </div>
 
             <div className="flex flex-col items-center lg:items-end">
-              <div className="flex flex-col items-center rounded-full border border-emerald-200/20 bg-white/5 p-7 sm:p-9">
-                <img
-                  src={HOSPITAL_SITE.badgeLogo}
-                  alt={HOSPITAL_SITE.nameEn}
-                  className="h-36 w-36 object-contain sm:h-44 sm:w-44"
-                />
+              <div className="rounded-full border border-emerald-200/15 bg-white/[0.03] p-3">
+                <div className="flex flex-col items-center rounded-full border border-emerald-200/25 bg-white/[0.06] p-7 shadow-[0_24px_60px_rgba(4,24,14,0.35)] sm:p-9">
+                  <img
+                    src={HOSPITAL_SITE.badgeLogo}
+                    alt={HOSPITAL_SITE.nameEn}
+                    className="h-36 w-36 object-contain sm:h-44 sm:w-44"
+                  />
+                </div>
               </div>
               <div className="mt-4 text-center text-xs font-medium text-emerald-100/85 sinhala-safe lg:text-right">
                 {si ? HOSPITAL_SITE.nameSi : HOSPITAL_SITE.shortEn}
@@ -275,7 +285,43 @@ export default function HospitalPublicWebsite() {
           </svg>
         </section>
 
-        {/* Clinical Specialties — Editorial Ruled Grid (scales 1 -> 2 -> 3 cols on wide displays) */}
+        {/* Quiet Editorial Heritage Strip */}
+        <div className="border-b border-[var(--site-rule)] bg-[var(--site-bg)]">
+          <div className="mx-auto grid max-w-[var(--site-section-max)] grid-cols-2 gap-4 px-4 py-5 text-center sm:px-6 lg:grid-cols-4 lg:px-10 2xl:px-12">
+            <div className="text-xs font-medium text-[var(--site-ink-body)] sinhala-safe">
+              <div className="font-editorial text-sm font-semibold text-[var(--site-hero-bg)]">
+                {si ? 'ලියාපදිංචි රෝහල' : 'Registered Hospital'}
+              </div>
+              <div className="mt-0.5 text-[11px] text-[var(--site-ink-muted)]">{HOSPITAL_SITE.registrationNo}</div>
+            </div>
+            <div className="text-xs font-medium text-[var(--site-ink-body)] sinhala-safe">
+              <div className="font-editorial text-sm font-semibold text-[var(--site-hero-bg)]">
+                {si ? 'මාතර සහ කටුවන' : 'Matara & Katuwana'}
+              </div>
+              <div className="mt-0.5 text-[11px] text-[var(--site-ink-muted)]">
+                {si ? 'දකුණු පළාතේ ශාඛා දෙකක්' : 'Two Southern Province locations'}
+              </div>
+            </div>
+            <div className="text-xs font-medium text-[var(--site-ink-body)] sinhala-safe">
+              <div className="font-editorial text-sm font-semibold text-[var(--site-hero-bg)]">
+                {si ? 'බාහිර සහ නේවාසික' : 'OPD & Inpatient Care'}
+              </div>
+              <div className="mt-0.5 text-[11px] text-[var(--site-ink-muted)]">
+                {si ? 'පංචකර්ම සහ පත්‍ය ආහාර' : 'Panchakarma & Pathya meals'}
+              </div>
+            </div>
+            <div className="text-xs font-medium text-[var(--site-ink-body)] sinhala-safe">
+              <div className="font-editorial text-sm font-semibold text-[var(--site-hero-bg)]">
+                {si ? 'සිංහල සහ ඉංග්‍රීසි' : 'English & සිංහල'}
+              </div>
+              <div className="mt-0.5 text-[11px] text-[var(--site-ink-muted)]">
+                {si ? 'විමසීම් සඳහා දුරකථන / WhatsApp' : 'Phone & WhatsApp inquiries'}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Clinical Specialties - Editorial Ruled Monograph Grid (1 -> 2 -> 3 cols) */}
         <section id="treatments" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-2xl">
             <h2
@@ -295,15 +341,14 @@ export default function HospitalPublicWebsite() {
           </div>
 
           <div className="mt-10 grid gap-x-10 md:grid-cols-2 xl:grid-cols-3 2xl:gap-x-14">
-            {HOSPITAL_SITE.specialties.map((sp) => (
+            {HOSPITAL_SITE.specialties.map((sp, idx) => (
               <article
                 key={sp.en}
-                className="flex gap-4 border-t border-[var(--site-rule)] py-6"
+                className="flex gap-4 border-t border-[var(--site-rule)] py-7"
               >
-                <Leaf
-                  className="mt-1 h-5 w-5 shrink-0 text-[var(--site-accent)]"
-                  aria-hidden="true"
-                />
+                <span className="font-editorial mt-0.5 w-7 shrink-0 text-base font-semibold text-[var(--site-accent)] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 <div>
                   <h3 className="text-base font-bold text-[var(--site-ink)] sm:text-lg sinhala-safe">
                     {si ? sp.si : sp.en}
@@ -355,8 +400,16 @@ export default function HospitalPublicWebsite() {
 
         {/* Single Bold Focal Band: Signature Herbal Formulation */}
         <section id="herbal" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
-          <div className="grid overflow-hidden rounded-2xl bg-[var(--site-hero-bg)] text-white lg:grid-cols-[1.45fr_0.55fr]">
-            <div className="p-7 sm:p-10 lg:p-12">
+          <div className="relative grid overflow-hidden rounded-2xl bg-[var(--site-hero-bg)] text-white shadow-[0_20px_50px_-18px_rgba(8,52,30,0.45)] lg:grid-cols-[1.45fr_0.55fr]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full opacity-25"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(95, 209, 116, 0.38) 0%, rgba(8, 52, 30, 0) 70%)',
+              }}
+            />
+            <div className="relative p-7 sm:p-10 lg:p-12">
               <div className="text-xs font-semibold text-emerald-200 sinhala-safe">
                 {si ? 'සිත්සුව ඖෂධීය නිෂ්පාදන' : 'Signature Herbal Formulation'}
               </div>
@@ -518,7 +571,7 @@ export default function HospitalPublicWebsite() {
           </div>
         </section>
 
-        {/* Frequently Asked Questions — Clean Ruled Editorial Accordion */}
+        {/* Frequently Asked Questions - Clean Ruled Editorial Accordion */}
         <section id="faq" className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
           <div className="max-w-2xl">
             <h2
@@ -552,7 +605,7 @@ export default function HospitalPublicWebsite() {
         </section>
       </main>
 
-      {/* Quiet Public Footer — Strictly public info, zero internal ERP reference */}
+      {/* Quiet Public Footer - Strictly public info, zero internal ERP reference */}
       <footer className="bg-[var(--site-hero-deep)] py-10 text-emerald-100">
         <div className="mx-auto flex max-w-[var(--site-section-max)] flex-wrap items-center justify-between gap-4 px-4 text-xs sm:px-6 lg:px-10 2xl:px-12">
           <div>

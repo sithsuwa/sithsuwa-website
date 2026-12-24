@@ -47,7 +47,7 @@ function buildStructuredData() {
   const clinicLocations = HOSPITAL_SITE.branches.map((br) => ({
     '@type': 'MedicalClinic',
     '@id': `${HOSPITAL_SITE.siteUrl}/#${br.code.toLowerCase()}`,
-    name: `${HOSPITAL_SITE.nameEn} — ${br.titleEn}`,
+    name: `${HOSPITAL_SITE.nameEn}, ${br.titleEn}`,
     url: HOSPITAL_SITE.siteUrl,
     telephone: HOSPITAL_SITE.phoneDisplay,
     email: HOSPITAL_SITE.email,

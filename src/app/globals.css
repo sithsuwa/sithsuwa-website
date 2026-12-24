@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Three-Layer Design Tokens — Public Hospital Website
+ * Three-Layer Design Tokens - Public Hospital Website
  * Layer 1 (Primitive) -> Layer 2 (Semantic) -> Layer 3 (Component)
  */
 :root {
