@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Source_Serif_4, Noto_Sans_Sinhala } from 'next/font/google';
+import { Plus_Jakarta_Sans, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { HOSPITAL_SITE } from '@/config/hospital';
 
@@ -13,12 +13,6 @@ const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
   variable: '--font-serif',
-});
-
-const notoSinhala = Noto_Sans_Sinhala({
-  subsets: ['sinhala'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sinhala',
 });
 
 export const metadata: Metadata = {
@@ -98,10 +92,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = buildStructuredData();
 
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${sourceSerif.variable} ${notoSinhala.variable}`}
-    >
+    <html lang="en" className={`${jakarta.variable} ${sourceSerif.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <script
           type="application/ld+json"

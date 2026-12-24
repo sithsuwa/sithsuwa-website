@@ -37,6 +37,7 @@
   /* Layer 3: Component tokens */
   --site-btn-radius: 0.5rem;
   --site-section-max: 72rem;
+  --font-sinhala: 'Noto Sans Sinhala', sans-serif;
 }
 
 * {
