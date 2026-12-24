@@ -2,6 +2,13 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.2.0] - 2026-12-24
+### Added
+- Saved 12 cohesive local editorial placeholder photographs in `public/assets/` (`hero-sanctuary.jpg`, `panchakarma-shirodhara.jpg`, 6 specialty photos, `product-prathishakthi.jpg`, `doctor-ajith.jpg`, `doctor-lakshmi.jpg`, `branch-matara.jpg`, `branch-katuwana.jpg`) with a drop-in replacement guide at `public/assets/README.md`.
+- Added Panchakarma Programs & Brochures section (`#panchakarma`) with 4 curated bilingual therapy packages (3, 7, 14, and 21 days), an accessible Booking Request modal (pre-filled WhatsApp and email inquiry), and a printable/downloadable A4 brochure viewer using portal-safe print CSS.
+### Improved
+- Integrated all local photos across the hero, specialties, Panchakarma suite, consultant physicians, Prathishakthi Peyawa showcase, and Matara/Katuwana branch cards with responsive aspect ratios, lazy loading, subtle gradient scrims, and gentle hover depth.
+
 ## [1.1.0] - 2026-12-24
 ### Improved
 - Replaced `Source Serif 4` with `Cormorant Garamond` and added `Noto Serif Sinhala` alongside `Noto Sans Sinhala` for an authentic botanical-heritage typographic pairing across English and Sinhala headings.

@@ -1,0 +1,23 @@
+﻿# Website Image Replacement Checklist
+
+All images in this folder are local placeholder files used by `src/config/hospital.ts`.
+To replace any image with a real hospital photograph, save the new file using the **exact same filename** (same orientation recommended) and redeploy.
+
+| Filename | Recommended Ratio | Where Used | What Photo to Take |
+| --- | --- | --- | --- |
+| `hero-sanctuary.jpg` | Landscape 16:9 | Hero banner background | Peaceful Matara courtyard, entrance veranda, or brass lamp with herbs in morning light |
+| `panchakarma-shirodhara.jpg` | Landscape 16:9 | Panchakarma spotlight & therapy card | Real Shirodhara vessel, teak treatment bed, clean linen, and warm daylight |
+| `treatment-bone-setting.jpg` | Landscape 4:3 | Orthopedics & bone-setting card | Herbal poultices (Paththu), clay oil bowl, and clean wraps |
+| `treatment-inpatient.jpg` | Landscape 4:3 | Residential inpatient care card | Clean private inpatient room looking out to daylight/greenery |
+| `treatment-sciatica.jpg` | Landscape 4:3 | Sciatica & joint care card | Warm herbal oil bowl, steam room, or rolled towels in therapy suite |
+| `treatment-herbs-dispensary.jpg` | Landscape 4:3 | Respiratory, skin & digestive card | Real dispensary herb jars, dried roots, and classical preparations |
+| `treatment-fertility.jpg` | Landscape 4:3 | Fertility & pediatric card | Calm botanical still life or gentle consultation room detail |
+| `product-prathishakthi.jpg` | Portrait 4:5 | Prathishakthi Peyawa showcase | Real packaged Prathishakthi Peyawa pouch beside a warm steaming cup and spices |
+| `doctor-ajith.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. Ajith Upali Ranaweera |
+| `doctor-lakshmi.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. D. P. L. N. Nimalsooriya |
+| `branch-matara.jpg` | Landscape 16:9 | Matara branch card | Exterior photo of Matara Main Hospital & signboard on Elawella Road |
+| `branch-katuwana.jpg` | Landscape 16:9 | Katuwana branch card | Exterior photo of Katuwana Outpatient Dispensary on Middeniya Road |
+| `sithsuwa-badge.png` | Square 1:1 PNG | Hero emblem crest | Official hospital circular badge (keep transparent background) |
+| `letterhead-emblem.png` | Square 1:1 PNG | Header & footer logo | Official hospital emblem mark (keep transparent background) |
+
+Tip: Keep photos bright, uncluttered, landscape for banners/cards, and portrait for doctor/product frames. Compress very large phone photos under ~600 KB each for fast mobile loading in Sri Lanka.

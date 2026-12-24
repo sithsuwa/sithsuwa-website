@@ -270,3 +270,38 @@ details[open] > .ws-faq-body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printable Panchakarma A4 Brochure */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  main {
+    display: none !important;
+  }
+
+  .brochure-print-sheet {
+    display: block !important;
+    position: static !important;
+    max-height: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+}

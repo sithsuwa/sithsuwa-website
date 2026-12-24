@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { HOSPITAL_SITE, getWhatsAppHref, type BranchScheduleRule } from '@/config/hospital';
+import { PanchakarmaSection } from '@/components/PanchakarmaSection';
 
 const WEEKDAY_INDEX: Record<string, number> = {
   Sun: 0,
@@ -45,14 +46,6 @@ function isBranchOpenNow(schedule: BranchScheduleRule[], timezone: string): bool
   return schedule.some(
     (rule) => rule.days.includes(day) && nowMin >= rule.openMin && nowMin < rule.closeMin
   );
-}
-
-function getInitials(name: string): string {
-  const cleaned = name.replace(/^(Dr\.?|Prof\.?|Mr\.?|Mrs\.?)\s+/i, '').trim();
-  const words = cleaned.split(/\s+/).filter(Boolean);
-  if (words.length === 0) return 'DR';
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 }
 
 function Reveal({
@@ -143,9 +136,10 @@ export default function HospitalPublicWebsite() {
 
   const navItems = [
     { href: '#treatments', label: si ? 'ප්‍රතිකාර' : 'Treatments' },
+    { href: '#panchakarma', label: si ? 'පංචකර්ම' : 'Panchakarma' },
     { href: '#doctors', label: si ? 'වෛද්‍යවරුන්' : 'Physicians' },
     { href: '#herbal', label: si ? 'ඖෂධ' : 'Herbal Care' },
-    { href: '#locations', label: si ? 'ශාඛා සහ වේලාවන්' : 'Branches' },
+    { href: '#locations', label: si ? 'ශාඛා' : 'Branches' },
     { href: '#faq', label: si ? 'ප්‍රශ්න' : 'FAQ' },
   ];
 
@@ -298,6 +292,21 @@ export default function HospitalPublicWebsite() {
               'linear-gradient(160deg, var(--site-hero-bg) 0%, #072518 60%, var(--site-hero-deep) 100%)',
           }}
         >
+          {/* Full-bleed Local Sanctuary Photo blended softly under emerald gradient */}
+          <img
+            src={HOSPITAL_SITE.heroImage}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.26] mix-blend-luminosity"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(105deg, rgba(5, 29, 19, 0.94) 0%, rgba(9, 45, 29, 0.82) 52%, rgba(5, 29, 19, 0.72) 100%)',
+            }}
+          />
           {/* Breathing Canopy Glow + Warm Sandalwood Aura */}
           <div
             aria-hidden="true"
@@ -513,42 +522,52 @@ export default function HospitalPublicWebsite() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
             {HOSPITAL_SITE.specialties.map((sp, idx) => (
               <Reveal key={sp.en} delayMs={idx * 55}>
-                <article className="ws-card-lift flex h-full flex-col rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-white/85 p-7 shadow-[0_2px_10px_-6px_rgba(9,45,29,0.08)]">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="font-editorial text-2xl font-medium text-[var(--site-gold)] tabular-nums">
+                <article className="ws-card-lift group flex h-full flex-col overflow-hidden rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-white/90 shadow-[0_4px_18px_-10px_rgba(9,45,29,0.12)]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--site-bg-soft)]">
+                    <img
+                      src={sp.image}
+                      alt={si ? sp.si : sp.en}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <span className="font-editorial absolute top-3.5 left-3.5 rounded-full border border-white/30 bg-[#051d13]/65 px-2.5 py-0.5 text-sm font-medium text-[var(--site-gold-light)] tabular-nums backdrop-blur-sm">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="h-px w-8 bg-[var(--site-gold)]/40" aria-hidden="true" />
                   </div>
-                  <h3
-                    className={`text-[var(--site-ink)] ${
-                      si
-                        ? 'sinhala-display text-[1.15rem] font-semibold'
-                        : 'font-editorial text-[1.5rem] font-semibold leading-snug'
-                    }`}
-                  >
-                    {si ? sp.si : sp.en}
-                  </h3>
-                  <p
-                    className={`mt-2.5 text-sm leading-relaxed text-[var(--site-ink-muted)] ${
-                      si ? 'sinhala-safe leading-[1.65]' : ''
-                    }`}
-                  >
-                    {si ? sp.descSi : sp.descEn}
-                  </p>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3
+                      className={`text-[var(--site-ink)] ${
+                        si
+                          ? 'sinhala-display text-[1.15rem] font-semibold'
+                          : 'font-editorial text-[1.5rem] font-semibold leading-snug'
+                      }`}
+                    >
+                      {si ? sp.si : sp.en}
+                    </h3>
+                    <p
+                      className={`mt-2 text-sm leading-relaxed text-[var(--site-ink-muted)] ${
+                        si ? 'sinhala-safe leading-[1.65]' : ''
+                      }`}
+                    >
+                      {si ? sp.descSi : sp.descEn}
+                    </p>
+                  </div>
                 </article>
               </Reveal>
             ))}
           </div>
         </section>
 
-        {/* Consultant Physicians - Sage Mist Sanctuary Band */}
+        {/* Panchakarma Packages, Booking Modal & Printable Brochures */}
+        <PanchakarmaSection lang={lang} />
+
+        {/* Consultant Physicians */}
         <section
           id="doctors"
-          className="border-y border-[var(--site-rule)] bg-[var(--site-bg-soft)]"
+          className="border-y border-[var(--site-rule)] bg-[var(--site-surface)]"
         >
           <div className="mx-auto max-w-[var(--site-section-max)] px-4 py-[var(--site-section-py)] sm:px-6 lg:px-10 2xl:px-12">
             <Reveal className="max-w-2xl">
@@ -561,16 +580,18 @@ export default function HospitalPublicWebsite() {
             <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
               {HOSPITAL_SITE.doctors.map((doc, idx) => (
                 <Reveal key={doc.nameEn} delayMs={idx * 80}>
-                  <article className="ws-card-lift flex h-full flex-col gap-5 rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-[var(--site-surface)] p-7 sm:flex-row sm:items-start sm:p-8">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[var(--site-gold)]/45 bg-[var(--site-bg)] font-editorial text-2xl font-semibold text-[var(--site-hero-bg)] shadow-inner"
-                    >
-                      {getInitials(doc.nameEn)}
+                  <article className="ws-card-lift group flex h-full flex-col overflow-hidden rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-[var(--site-bg)] sm:flex-row sm:items-stretch">
+                    <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-[var(--site-bg-soft)] sm:aspect-auto sm:w-44 lg:w-48">
+                      <img
+                        src={doc.photo}
+                        alt={si ? doc.nameSi : doc.nameEn}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <div className="min-w-0">
+                    <div className="flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-7">
                       <div
-                        className={`inline-flex items-center gap-1.5 rounded-full bg-[var(--site-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--site-accent)] ${
+                        className={`inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--site-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--site-accent)] ${
                           si ? 'sinhala-safe' : ''
                         }`}
                       >
@@ -590,7 +611,7 @@ export default function HospitalPublicWebsite() {
                         {doc.qualification}
                       </p>
                       <p
-                        className={`mt-3.5 text-sm leading-relaxed text-[var(--site-ink-body)] ${
+                        className={`mt-3 text-sm leading-relaxed text-[var(--site-ink-body)] ${
                           si ? 'sinhala-safe leading-[1.68]' : ''
                         }`}
                       >
@@ -611,21 +632,26 @@ export default function HospitalPublicWebsite() {
         >
           <Reveal>
             <div
-              className="relative grid overflow-hidden rounded-[1.25rem] text-white shadow-[0_26px_64px_-22px_rgba(9,45,29,0.5)] lg:grid-cols-[1.42fr_0.58fr]"
+              className="relative grid overflow-hidden rounded-[1.25rem] text-white shadow-[0_26px_64px_-22px_rgba(9,45,29,0.5)] lg:grid-cols-[0.82fr_1.18fr_0.58fr]"
               style={{
                 background:
                   'linear-gradient(145deg, var(--site-hero-bg) 0%, #072317 70%, var(--site-hero-deep) 100%)',
               }}
             >
-              <div
-                aria-hidden="true"
-                className="ws-canopy-breathe pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(111, 211, 130, 0.34) 0%, rgba(9, 45, 29, 0) 70%)',
-                }}
-              />
-              <div className="relative p-8 sm:p-11 lg:p-14">
+              <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-auto lg:min-h-[340px]">
+                <img
+                  src={HOSPITAL_SITE.featuredProduct.image}
+                  alt={si ? HOSPITAL_SITE.featuredProduct.nameSi : HOSPITAL_SITE.featuredProduct.nameEn}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#051d13]/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#092d1d]/70"
+                />
+              </div>
+
+              <div className="relative flex flex-col justify-center p-8 sm:p-10 lg:p-12">
                 <div
                   className={`inline-flex items-center gap-2 rounded-full border border-[var(--site-gold)]/35 bg-white/[0.05] px-3 py-1 text-xs font-medium text-[var(--site-gold-light)] ${
                     si ? 'sinhala-safe' : ''
@@ -738,9 +764,41 @@ export default function HospitalPublicWebsite() {
                 const isOpen = openMap ? openMap[br.code] : null;
                 return (
                   <Reveal key={br.code} delayMs={idx * 80}>
-                    <article className="ws-card-lift flex h-full flex-col justify-between rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-[var(--site-bg)] p-7 sm:p-8">
-                      <div>
-                        <div className="flex flex-wrap items-start justify-between gap-3">
+                    <article className="ws-card-lift group flex h-full flex-col justify-between overflow-hidden rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-[var(--site-bg)]">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--site-bg-soft)]">
+                        <img
+                          src={br.image}
+                          alt={si ? br.titleSi : br.titleEn}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                        {isOpen !== null && (
+                          <span
+                            className={`absolute top-3.5 right-3.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-[#051d13]/72 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm ${
+                              si ? 'sinhala-safe' : ''
+                            }`}
+                          >
+                            <span
+                              className={`h-2 w-2 rounded-full ${
+                                isOpen
+                                  ? 'ws-open-dot bg-[var(--site-accent-leaf)]'
+                                  : 'bg-stone-300'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            {isOpen
+                              ? si
+                                ? 'දැන් විවෘතයි (පොහොය හැර)'
+                                : 'Open now (excl. Poya)'
+                              : si
+                                ? 'දැන් වසා ඇත'
+                                : 'Closed now'}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
+                        <div>
                           <h3
                             className={`text-[var(--site-hero-bg)] ${
                               si
@@ -750,92 +808,65 @@ export default function HospitalPublicWebsite() {
                           >
                             {si ? br.titleSi : br.titleEn}
                           </h3>
-                          {isOpen !== null && (
-                            <span
-                              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
-                                si ? 'sinhala-safe' : ''
-                              } ${
-                                isOpen
-                                  ? 'bg-[var(--site-accent-soft)] text-[var(--site-accent)]'
-                                  : 'bg-[var(--ws-linen-100)] text-[var(--site-ink-muted)]'
-                              }`}
-                            >
-                              <span
-                                className={`h-2 w-2 rounded-full ${
-                                  isOpen
-                                    ? 'ws-open-dot bg-[var(--site-accent-leaf)]'
-                                    : 'bg-stone-400'
-                                }`}
+
+                          <div className="my-4 h-px bg-[var(--site-rule)]" aria-hidden="true" />
+
+                          <div className="space-y-3 text-sm text-[var(--site-ink-body)]">
+                            <div className="flex items-start gap-3">
+                              <MapPin
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--site-accent)]"
                                 aria-hidden="true"
                               />
-                              {isOpen
-                                ? si
-                                  ? 'දැන් විවෘතයි (පොහොය හැර)'
-                                  : 'Open now (excl. Poya)'
-                                : si
-                                  ? 'දැන් වසා ඇත'
-                                  : 'Closed now'}
-                            </span>
-                          )}
+                              <span className={si ? 'sinhala-safe leading-[1.6]' : ''}>
+                                {si ? br.addressSi : br.addressEn}
+                              </span>
+                            </div>
+                            <div className="flex items-start gap-3">
+                              <Clock
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--site-accent)]"
+                                aria-hidden="true"
+                              />
+                              <span className={si ? 'sinhala-safe leading-[1.6]' : ''}>
+                                {si ? br.hoursSi : br.hoursEn}
+                              </span>
+                            </div>
+                          </div>
+
+                          <p
+                            className={`mt-4 text-xs leading-relaxed text-[var(--site-ink-muted)] ${
+                              si ? 'sinhala-safe leading-[1.65]' : ''
+                            }`}
+                          >
+                            {si ? br.noteSi : br.noteEn}
+                          </p>
                         </div>
 
-                        <div className="my-4 h-px bg-[var(--site-rule)]" aria-hidden="true" />
-
-                        <div className="space-y-3 text-sm text-[var(--site-ink-body)]">
-                          <div className="flex items-start gap-3">
-                            <MapPin
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--site-accent)]"
-                              aria-hidden="true"
-                            />
-                            <span className={si ? 'sinhala-safe leading-[1.6]' : ''}>
-                              {si ? br.addressSi : br.addressEn}
-                            </span>
-                          </div>
-                          <div className="flex items-start gap-3">
-                            <Clock
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--site-accent)]"
-                              aria-hidden="true"
-                            />
-                            <span className={si ? 'sinhala-safe leading-[1.6]' : ''}>
-                              {si ? br.hoursSi : br.hoursEn}
-                            </span>
-                          </div>
+                        <div className="mt-auto flex flex-wrap gap-2.5 pt-7">
+                          <a
+                            href={HOSPITAL_SITE.phoneHref}
+                            className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] bg-[var(--site-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--site-accent-hover)]"
+                          >
+                            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                            {HOSPITAL_SITE.phoneDisplay}
+                          </a>
+                          <a
+                            href={waHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] border border-[var(--site-accent)] bg-white px-4 py-2 text-xs font-semibold text-[var(--site-accent)] hover:bg-[var(--site-accent-soft)]"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            WhatsApp
+                          </a>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${br.mapQuery}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] border border-[var(--site-rule)] bg-white px-4 py-2 text-xs font-semibold text-[var(--site-ink)] hover:border-[var(--site-gold)]"
+                          >
+                            Google Maps <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
                         </div>
-
-                        <p
-                          className={`mt-4 text-xs leading-relaxed text-[var(--site-ink-muted)] ${
-                            si ? 'sinhala-safe leading-[1.65]' : ''
-                          }`}
-                        >
-                          {si ? br.noteSi : br.noteEn}
-                        </p>
-                      </div>
-
-                      <div className="mt-auto flex flex-wrap gap-2.5 pt-7">
-                        <a
-                          href={HOSPITAL_SITE.phoneHref}
-                          className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] bg-[var(--site-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--site-accent-hover)]"
-                        >
-                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                          {HOSPITAL_SITE.phoneDisplay}
-                        </a>
-                        <a
-                          href={waHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] border border-[var(--site-accent)] bg-white px-4 py-2 text-xs font-semibold text-[var(--site-accent)] hover:bg-[var(--site-accent-soft)]"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                          WhatsApp
-                        </a>
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${br.mapQuery}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="ws-interactive inline-flex items-center gap-1.5 rounded-[var(--site-btn-radius)] border border-[var(--site-rule)] bg-white px-4 py-2 text-xs font-semibold text-[var(--site-ink)] hover:border-[var(--site-gold)]"
-                        >
-                          Google Maps <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
                       </div>
                     </article>
                   </Reveal>

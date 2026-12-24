@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Modular Public Hospital Website Configuration.
- * Swap this single config file + logos to launch a white-label bilingual website
- * for any Ayurvedic hospital or dispensary client.
+ * Swap this single config file + images in /public/assets/ to launch a white-label
+ * bilingual website for any Ayurvedic hospital or dispensary client.
  */
 export interface BranchScheduleRule {
   /** 0 = Sunday, 1 = Monday, ..., 6 = Saturday */
@@ -12,6 +12,28 @@ export interface BranchScheduleRule {
   schemaDays: string[];
   opens: string;
   closes: string;
+}
+
+export interface PanchakarmaPackage {
+  id: string;
+  code: string;
+  durationEn: string;
+  durationSi: string;
+  formatEn: string;
+  formatSi: string;
+  titleEn: string;
+  titleSi: string;
+  subtitleEn: string;
+  subtitleSi: string;
+  priceNoteEn: string;
+  priceNoteSi: string;
+  idealForEn: string;
+  idealForSi: string;
+  includesEn: string[];
+  includesSi: string[];
+  scheduleSummaryEn: string;
+  scheduleSummarySi: string;
+  featured?: boolean;
 }
 
 export const HOSPITAL_SITE = {
@@ -34,14 +56,17 @@ export const HOSPITAL_SITE = {
   facebookUrl: 'https://www.facebook.com/sithsuwa2025',
   badgeLogo: '/assets/sithsuwa-badge.png',
   emblemLogo: '/assets/letterhead-emblem.png',
+  heroImage: '/assets/hero-sanctuary.jpg',
+  panchakarmaHeroImage: '/assets/panchakarma-shirodhara.jpg',
   seoDescriptionEn:
-    'Trusted Gampaha Siddhayurveda Hospital in Matara and Katuwana offering orthopedic bone-setting, Panchakarma therapy, inpatient residential care, and classical herbal formulations.',
+    'Trusted Gampaha Siddhayurveda Hospital in Matara and Katuwana offering orthopedic bone-setting, Panchakarma therapy packages, inpatient residential care, and classical herbal formulations.',
   seoKeywords: [
     'Sithsuwa',
     'Sithsuwa Hospital',
     'Ayurveda hospital Matara',
     'Gampaha Siddhayurveda Matara',
     'Panchakarma Matara',
+    'Panchakarma packages Sri Lanka',
     'Ayurveda bone setting Matara',
     'Katuwana Ayurveda dispensary',
     'Prathishakthi Peyawa',
@@ -52,14 +77,15 @@ export const HOSPITAL_SITE = {
       code: 'Matara',
       titleEn: 'Matara Main Hospital & Inpatient Unit',
       titleSi: 'මාතර ප්‍රධාන රෝහල සහ නේවාසික ප්‍රතිකාර ඒකකය',
+      image: '/assets/branch-matara.jpg',
       addressEn: 'No. 45, Elawella Road, Matara 81000, Sri Lanka',
       streetAddress: 'No. 45, Elawella Road',
       addressLocality: 'Matara',
       addressRegion: 'Southern Province',
       postalCode: '81000',
       addressSi: 'නො. 45, ඇළවේල්ල පාර, මාතර',
-      hoursEn: 'Mon – Fri & Sun: 8:00 AM – 8:00 PM · Sat: 6:00 PM – 8:00 PM',
-      hoursSi: 'සඳුදා – සිකුරාදා සහ ඉරිදා: පෙ.ව. 8.00 – ප.ව. 8.00 · සෙනසුරාදා: ප.ව. 6.00 – 8.00',
+      hoursEn: 'Mon - Fri & Sun: 8:00 AM - 8:00 PM · Sat: 6:00 PM - 8:00 PM',
+      hoursSi: 'සඳුදා - සිකුරාදා සහ ඉරිදා: පෙ.ව. 8.00 - ප.ව. 8.00 · සෙනසුරාදා: ප.ව. 6.00 - 8.00',
       noteEn: 'OPD, Dedicated Panchakarma Suite & Residential Patient Rooms · Closed on Poya Days',
       noteSi: 'බාහිර රෝගී ප්‍රතිකාර, පංචකර්ම ඒකකය සහ නේවාසික කාමර පහසුකම් · පොහොය දින වසා ඇත',
       mapQuery: '45+Elawella+Rd,+Matara,+Sri+Lanka',
@@ -86,14 +112,15 @@ export const HOSPITAL_SITE = {
       code: 'Katuwana',
       titleEn: 'Katuwana Outpatient Dispensary',
       titleSi: 'කටුවන බාහිර රෝගී ප්‍රතිකාර අංශය',
+      image: '/assets/branch-katuwana.jpg',
       addressEn: 'Middeniya Road, Katuwana, Sri Lanka',
       streetAddress: 'Middeniya Road',
       addressLocality: 'Katuwana',
       addressRegion: 'Southern Province',
       postalCode: '82500',
       addressSi: 'මිද්දෙණිය පාර, කටුවන',
-      hoursEn: 'Monday, Wednesday & Saturday: 8:00 AM – 6:00 PM',
-      hoursSi: 'සඳුදා, බදාදා සහ සෙනසුරාදා: පෙ.ව. 8.00 – ප.ව. 6.00',
+      hoursEn: 'Monday, Wednesday & Saturday: 8:00 AM - 6:00 PM',
+      hoursSi: 'සඳුදා, බදාදා සහ සෙනසුරාදා: පෙ.ව. 8.00 - ප.ව. 6.00',
       noteEn: 'Outpatient Consultations & Traditional Herbal Dispensary · Closed on Poya Days',
       noteSi: 'බාහිර රෝගී උපදේශන සහ සාම්ප්‍රදායික ඖෂධ බෙහෙත් ශාලාව · පොහොය දින වසා ඇත',
       mapQuery: 'Middeniya+Road,+Katuwana,+Sri+Lanka',
@@ -113,6 +140,7 @@ export const HOSPITAL_SITE = {
     {
       nameEn: 'Dr. Ajith Upali Ranaweera',
       nameSi: 'වෛද්‍ය අජිත් උපාලි රණවීර',
+      photo: '/assets/doctor-ajith.jpg',
       roleEn: 'Consultant Physician & Traditional Practitioner',
       roleSi: 'පාරම්පරික හා උපාධිධාරී විශේෂඥ ආයුර්වේද වෛද්‍ය',
       qualification: 'D.S.A.M.S. (University of Kelaniya)',
@@ -122,6 +150,7 @@ export const HOSPITAL_SITE = {
     {
       nameEn: 'Dr. D. P. L. N. Nimalsooriya',
       nameSi: 'වෛද්‍ය ඩී. පී. ලක්ෂ්මි එන්. නිමල්සූරිය',
+      photo: '/assets/doctor-lakshmi.jpg',
       roleEn: 'Consultant Physician',
       roleSi: 'උපාධිධාරී ආයුර්වේද වෛද්‍ය',
       qualification: 'D.S.A.M.S. (University of Kelaniya)',
@@ -133,46 +162,184 @@ export const HOSPITAL_SITE = {
     {
       en: 'Fractures, Bone Setting & Orthopedics',
       si: 'කැඩුම් බිඳුම් සහ විකලාංග රෝග',
+      image: '/assets/treatment-bone-setting.jpg',
       descEn: 'Traditional immobilization, Paththu herbal pastes, Thavili & post-surgical knee/lumbar rehabilitation.',
       descSi: 'සාම්ප්‍රදායික පත්තු, තැවිලි සහ අස්ථි සැකසීමේ විශේෂ ප්‍රතිකාර.',
     },
     {
       en: 'Complete Panchakarma Suite',
       si: 'සියලුම පංචකර්ම ප්‍රතිකාර',
+      image: '/assets/panchakarma-shirodhara.jpg',
       descEn: 'Kati Wasthi, Shirodhara, Sweda herbal steam baths, Nasya Karma & Taila Abhyanga therapy.',
       descSi: 'කටි වස්ති, ශිරෝධාරා, ස්වේද කර්ම (වාෂ්ප ස්නානය), නශ්‍ය කර්ම සහ තෛල අභ්‍යංග.',
     },
     {
       en: 'Residential Inpatient Unit (Matara)',
       si: 'නේවාසික ප්‍රතිකාර ඒකකය (මාතර)',
+      image: '/assets/treatment-inpatient.jpg',
       descEn: 'Peaceful residential patient rooms with Pathya herbal meals and supervised morning & evening therapies.',
       descSi: 'පත්‍ය ආහාර සහිත සුවපහසු නේවාසික කාමර හා උදේ සවස විශේෂ ප්‍රතිකාර.',
     },
     {
       en: 'Sciatica, Joint Vata & Neurological Care',
       si: 'සන්ධිගත වාත, ස්නායු හා අංශභාග රෝග',
+      image: '/assets/treatment-sciatica.jpg',
       descEn: 'Structured multi-week courses for lumbar sciatica, cervical spondylosis, arthritis & hemiplegia.',
       descSi: 'කොඳු ඇට පෙළේ වේදනා, සන්ධි වාත, රක්තවාත සහ අංශභාග පුනරුත්ථාපන ප්‍රතිකාර.',
     },
     {
       en: 'Sinusitis, Asthma, Skin & Digestive Care',
       si: 'පීනස, හතිය, කුෂ්ඨ, අර්ශස් සහ ගැස්ට්‍රයිටිස්',
+      image: '/assets/treatment-herbs-dispensary.jpg',
       descEn: 'Authentic classical Kashaya, Churna, Arishta & Guggulu formulations dispensed fresh.',
       descSi: 'පීනස, හතිය, චර්ම රෝග, අර්ශස්, අම්ලපිත්ත සහ කොලෙස්ටරෝල් සඳහා ඖෂධීය ප්‍රතිකාර.',
     },
     {
       en: 'Fertility & Pediatric Siddhayurveda',
       si: 'දරුඵල ප්‍රමාදය සහ ළමා රෝග',
+      image: '/assets/treatment-fertility.jpg',
       descEn: 'Gentle, time-tested Gampaha Siddhayurveda care for delayed conception and childhood wellness.',
       descSi: 'දරුඵල ප්‍රමාදය සහ ළමා රෝග සඳහා විශේෂඥ ආයුර්වේද වෛද්‍ය උපදේශන.',
     },
   ],
+  panchakarmaPackages: [
+    {
+      id: 'reset-3',
+      code: 'PK-03',
+      durationEn: '3 Days',
+      durationSi: 'දින 3',
+      formatEn: 'Outpatient',
+      formatSi: 'බාහිර ප්‍රතිකාර',
+      titleEn: 'Calm & Stress Reset',
+      titleSi: 'මානසික සහ ශාරීරික සුවතාව',
+      subtitleEn: 'Gentle introduction to authentic oil and steam restoration.',
+      subtitleSi: 'සාම්ප්‍රදායික තෛල සහ වාෂ්ප ස්නාන ප්‍රතිකාර මාලාව.',
+      priceNoteEn: 'Custom quote after consultation',
+      priceNoteSi: 'වෛද්‍ය උපදේශනයෙන් පසු ගාස්තු දැනුම් දෙනු ලැබේ',
+      idealForEn: 'Fatigue, poor sleep, neck tension, and working professionals seeking calm.',
+      idealForSi: 'වෙහෙස, නින්ද නොයාම, ගෙල වේදනාව සහ මානසික ආතතිය සඳහා.',
+      includesEn: [
+        'Physician consultation & Prakriti assessment',
+        'Daily Taila Abhyanga herbal oil therapy',
+        'Sweda herbal steam bath sessions',
+        'One soothing Shirodhara session',
+        'Take-home herbal tea & rest guidance',
+      ],
+      includesSi: [
+        'වෛද්‍ය පරීක්ෂාව සහ ප්‍රකෘති හඳුනාගැනීම',
+        'දෛනික තෛල අභ්‍යංග ප්‍රතිකාරය',
+        'ස්වේද කර්ම (ඖෂධීය වාෂ්ප ස්නානය)',
+        'ශිරෝධාරා ප්‍රතිකාර සැසියක්',
+        'ඖෂධීය පාන සහ විවේක උපදෙස්',
+      ],
+      scheduleSummaryEn: 'One 90-minute morning or afternoon therapy block each day at Matara.',
+      scheduleSummarySi: 'දිනකට මිනිත්තු 90 ක ප්‍රතිකාර සැසියක් (මාතර ප්‍රධාන රෝහලේදී).',
+    },
+    {
+      id: 'rejuvenate-7',
+      code: 'PK-07',
+      durationEn: '7 Days',
+      durationSi: 'දින 7',
+      formatEn: 'Outpatient or Inpatient',
+      formatSi: 'බාහිර හෝ නේවාසික',
+      titleEn: 'Deep Cleansing & Rejuvenation',
+      titleSi: 'ගැඹුරු ශෝධන සහ පුනර්ජීවන',
+      subtitleEn: 'A balanced week-long classical therapy plan for vitality and balance.',
+      subtitleSi: 'සතියක් පුරා ක්‍රමානුකූලව සිදුකරන ශරීර ශෝධන ප්‍රතිකාර මාලාව.',
+      priceNoteEn: 'Custom quote after consultation',
+      priceNoteSi: 'වෛද්‍ය උපදේශනයෙන් පසු ගාස්තු දැනුම් දෙනු ලැබේ',
+      idealForEn: 'Chronic stiffness, sinus congestion, digestive sluggishness, and recovery.',
+      idealForSi: 'පීනස, සන්ධි තද ගතිය, ආහාර ජීර්ණ අපහසුතා සහ සුවපත් වීම සඳහා.',
+      includesEn: [
+        'Detailed physician intake & daily progress review',
+        'Taila Abhyanga & Sweda herbal steam series',
+        'Shirodhara or Nasya Karma as prescribed',
+        'Freshly prepared Kashaya & herbal decoctions',
+        'Pathya meal plan (meals included for inpatient)',
+      ],
+      includesSi: [
+        'පූර්ණ වෛද්‍ය පරීක්ෂාව සහ දෛනික ප්‍රගති නිරීක්ෂණය',
+        'තෛල අභ්‍යංග සහ ස්වේද වාෂ්ප ස්නාන මාලාව',
+        'ශිරෝධාරා හෝ නශ්‍ය කර්ම ප්‍රතිකාර',
+        'නැවුම් කෂාය සහ ඖෂධීය පාන',
+        'පත්‍ය ආහාර සැලැස්ම (නේවාසික රෝගීන්ට ආහාර ඇතුළත්)',
+      ],
+      scheduleSummaryEn: 'Morning therapy session daily with optional quiet inpatient stay.',
+      scheduleSummarySi: 'දිනපතා උදෑසන ප්‍රතිකාර සැසියක් සහ අවශ්‍ය නම් නේවාසික නවාතැන්.',
+      featured: true,
+    },
+    {
+      id: 'mobility-14',
+      code: 'PK-14',
+      durationEn: '14 Days',
+      durationSi: 'දින 14',
+      formatEn: 'Inpatient Recommended',
+      formatSi: 'නේවාසික ප්‍රතිකාර සුදුසුයි',
+      titleEn: 'Spine, Sciatica & Mobility Care',
+      titleSi: 'කොඳු ඇට පෙළ සහ සන්ධි සුවතාව',
+      subtitleEn: 'Targeted two-week orthopedic and neuromuscular rehabilitation.',
+      subtitleSi: 'සති දෙකක ඉලක්කගත අස්ථි, සන්ධි සහ ස්නායු පුනරුත්ථාපන මාලාව.',
+      priceNoteEn: 'Custom quote after consultation',
+      priceNoteSi: 'වෛද්‍ය උපදේශනයෙන් පසු ගාස්තු දැනුම් දෙනු ලැබේ',
+      idealForEn: 'Lumbar sciatica, cervical spondylosis, joint pain, and post-injury stiffness.',
+      idealForSi: 'කොන්දේ වේදනාව, සන්ධි වාත, ස්නායු තෙරපුම් සහ අස්ථි ආශ්‍රිත රෝග.',
+      includesEn: [
+        'X-ray / MRI review by consultant physicians',
+        'Kati Wasthi, Greeva Wasthi, or Janu Wasthi',
+        'Traditional Paththu herbal pastes & Thavili',
+        'Medicated oil Abhyanga & Sweda steam therapy',
+        'Residential room with Pathya herbal meals option',
+      ],
+      includesSi: [
+        'X-ray / MRI වාර්තා වෛද්‍ය පරීක්ෂණය',
+        'කටි වස්ති, ග්‍රීවා වස්ති හෝ ජානු වස්ති ප්‍රතිකාර',
+        'සාම්ප්‍රදායික පත්තු සහ තැවිලි ප්‍රතිකාර',
+        'ඖෂධීය තෛල අභ්‍යංග සහ වාෂ්ප ස්නානය',
+        'පත්‍ය ආහාර සහිත නේවාසික කාමර පහසුකම්',
+      ],
+      scheduleSummaryEn: 'Morning and evening supervised sessions with mobility review.',
+      scheduleSummarySi: 'උදේ සහ සවස වෛද්‍ය අධීක්ෂණය යටතේ විශේෂ ප්‍රතිකාර.',
+    },
+    {
+      id: 'restoration-21',
+      code: 'PK-21',
+      durationEn: '21 Days',
+      durationSi: 'දින 21',
+      formatEn: 'Residential Inpatient',
+      formatSi: 'නේවාසික ප්‍රතිකාර',
+      titleEn: 'Complete Residential Restoration',
+      titleSi: 'පූර්ණ නේවාසික පුනරුත්ථාපන',
+      subtitleEn: 'Unhurried three-week sanctuary care supervised morning and evening.',
+      subtitleSi: 'සති තුනක් පුරා උදේ සවස පූර්ණ වෛද්‍ය අධීක්ෂණය යටතේ සිදුකරන ප්‍රතිකාර.',
+      priceNoteEn: 'Custom quote after consultation',
+      priceNoteSi: 'වෛද්‍ය උපදේශනයෙන් පසු ගාස්තු දැනුම් දෙනු ලැබේ',
+      idealForEn: 'Long-term neurological recovery, deep burnout, and chronic arthritis care.',
+      idealForSi: 'අංශභාග පුනරුත්ථාපනය, දීර්ඝ කාලීන සන්ධි රෝග සහ පූර්ණ සුවය සඳහා.',
+      includesEn: [
+        'Quiet private residential room at Matara Main Hospital',
+        'Daily morning and evening Panchakarma therapies',
+        'Freshly prepared Pathya herbal meals throughout stay',
+        'Classical internal herbal decoctions & powders',
+        'Discharge medical summary & home maintenance plan',
+      ],
+      includesSi: [
+        'මාතර ප්‍රධාන රෝහලේ නිස්කලංක පෞද්ගලික කාමරයක්',
+        'දිනපතා උදේ සහ සවස පංචකර්ම ප්‍රතිකාර',
+        'නැවුම්ව පිළියෙළ කරන පත්‍ය ආහාර වේල්',
+        'සාම්ප්‍රදායික කෂාය සහ ඖෂධ වර්ග',
+        'නිවසේදී පිළිපැදිය යුතු සෞඛ්‍ය සැලැස්ම සහ වාර්තාව',
+      ],
+      scheduleSummaryEn: 'Full residential stay with physician rounds twice daily.',
+      scheduleSummarySi: 'දිනපතා දෙවරක් වෛද්‍ය පරීක්ෂාව සහිත සම්පූර්ණ නේවාසික සේවාව.',
+    },
+  ] as PanchakarmaPackage[],
   featuredProduct: {
     nameEn: 'Prathishakthi Peyawa',
     nameSi: 'ප්‍රතිශක්ති පේයාව',
+    image: '/assets/product-prathishakthi.jpg',
     priceLkr: 'Rs. 70 /-',
     descEn:
-      'Sithsuwa’s signature packaged herbal immunity brew formulated for common cold, fever, headache, cough, throat discomfort, and sinusitis (Peenasa).',
+      "Sithsuwa's signature packaged herbal immunity brew formulated for common cold, fever, headache, cough, throat discomfort, and sinusitis (Peenasa).",
     descSi:
       'සෙම්ප්‍රතිශ්‍යාව, උණ, හිසරදය, කැස්ස, උගුරේ අපහසුතා සහ පීනස සඳහා සිත්සුව විශේෂ ඖෂධීය පානය.',
     ingredientsEn: 'Coriander · Ginger · Thippili · Heen Araththa · Pathpadagam · Vishnukranthiya · Veniwelgeta',
@@ -181,8 +348,8 @@ export const HOSPITAL_SITE = {
     {
       qEn: 'Do I need an appointment before visiting?',
       qSi: 'පැමිණීමට පෙර වේලාවක් වෙන් කරගත යුතුද?',
-      aEn: 'Outpatient consultations are generally walk-in during clinic hours. Please call or WhatsApp ahead before traveling from far away or for residential inpatient admissions.',
-      aSi: 'බාහිර රෝගී ප්‍රතිකාර සඳහා සායනික වේලාවන් තුළ පැමිණිය හැක. දුර සිට පැමිණේ නම් හෝ නේවාසික ප්‍රතිකාර සඳහා පෙර දැනුම් දීම වඩාත් සුදුසුය.',
+      aEn: 'Outpatient consultations are generally walk-in during clinic hours. Please call or WhatsApp ahead before traveling from far away or for Panchakarma packages and inpatient admissions.',
+      aSi: 'බාහිර රෝගී ප්‍රතිකාර සඳහා සායනික වේලාවන් තුළ පැමිණිය හැක. දුර සිට පැමිණේ නම්, පංචකර්ම පැකේජ හෝ නේවාසික ප්‍රතිකාර සඳහා පෙර දැනුම් දීම වඩාත් සුදුසුය.',
     },
     {
       qEn: 'Do you offer residential inpatient rooms?',
@@ -214,4 +381,12 @@ export const HOSPITAL_SITE = {
 export function getWhatsAppHref(lang: 'en' | 'si'): string {
   const msg = lang === 'si' ? HOSPITAL_SITE.whatsappMessageSi : HOSPITAL_SITE.whatsappMessageEn;
   return `https://wa.me/${HOSPITAL_SITE.whatsappDigits}?text=${encodeURIComponent(msg)}`;
+}
+
+export function getCustomWhatsAppHref(message: string): string {
+  return `https://wa.me/${HOSPITAL_SITE.whatsappDigits}?text=${encodeURIComponent(message)}`;
+}
+
+export function getMailtoHref(subject: string, body: string): string {
+  return `mailto:${HOSPITAL_SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
