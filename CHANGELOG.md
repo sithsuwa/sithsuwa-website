@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.4] - 2026-12-25
+### Updated
+- Replaced placeholder branch photos (`public/assets/branch-matara.jpg` and `public/assets/branch-katuwana.jpg`) with real public Google Maps exterior photographs showing both branch facades and signboards.
+- Updated `public/assets/README.md` status for both branch photos.
+
 ## [1.3.3] - 2026-12-25
 ### Updated
 - Refreshed both consultant physician portraits (`public/assets/doctor-ajith.jpg` and `public/assets/doctor-lakshmi.jpg`) from the original photos with a cleaner matte skin finish, brighter soft daylight, modern tailored white consultant coats over coordinated sage attire, and a bright contemporary clinic interior while preserving exact facial identity.
