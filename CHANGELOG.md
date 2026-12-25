@@ -2,6 +2,10 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.3] - 2026-12-25
+### Updated
+- Refreshed both consultant physician portraits (`public/assets/doctor-ajith.jpg` and `public/assets/doctor-lakshmi.jpg`) from the original photos with a cleaner matte skin finish, brighter soft daylight, modern tailored white consultant coats over coordinated sage attire, and a bright contemporary clinic interior while preserving exact facial identity.
+
 ## [1.3.2] - 2026-12-25
 ### Updated
 - Replaced placeholder physician portraits (`public/assets/doctor-ajith.jpg` and `public/assets/doctor-lakshmi.jpg`) with retouched real portraits of Dr. Ajith Upali Ranaweera and Dr. D. P. L. N. Nimalsooriya in cohesive Ayurvedic clinic lighting and attire.
