@@ -1,13 +1,14 @@
 {
   "name": "clinic-marketing-website",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Standalone modular bilingual public marketing website for healthcare clinics and hospitals",
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start --port 3001",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.542.0",

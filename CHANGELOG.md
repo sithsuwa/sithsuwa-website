@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.4.1] - 2026-12-25
+### Security & Operations
+- Added `Content-Security-Policy` header in `next.config.ts` tailored for Next.js static rendering, Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`), and same-origin Vercel Analytics with production `upgrade-insecure-requests`.
+- Added zero-dependency automated smoke test (`scripts/smoke-test.mjs`, `npm run smoke`) verifying homepage, `/shop`, `/robots.txt`, `/sitemap.xml`, custom `404`, CSP/security headers, zero ERP leaks, zero em dashes, and `www.sithsuwa.com` `308` permanent redirect.
+
 ## [1.4.0] - 2026-12-25
 ### Security & Performance
 - Added HTTP security headers (`Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`) and asset caching headers in `next.config.ts`.
