@@ -36,11 +36,14 @@ async function run() {
   assert(!homeHtml.includes('app.sithsuwa.com'), 'GET / has zero private ERP references');
   assert(!homeHtml.includes('\u2014'), 'GET / contains zero em dashes');
 
-  // 2. Shop route
-  const shopRes = await fetch(`${baseUrl}/shop`);
-  const shopHtml = await shopRes.text();
-  assert(shopRes.status === 200, 'GET /shop returns 200', `got ${shopRes.status}`);
-  assert(!shopHtml.includes('app.sithsuwa.com'), 'GET /shop has zero private ERP references');
+  // 2. Shop + SEO service landing routes
+  for (const route of ['/shop', '/panchakarma-matara', '/orthopedic-ayurveda', '/katuwana-dispensary']) {
+    const res = await fetch(`${baseUrl}${route}`);
+    const html = await res.text();
+    assert(res.status === 200, `GET ${route} returns 200`, `got ${res.status}`);
+    assert(!html.includes('app.sithsuwa.com'), `GET ${route} has zero private ERP references`);
+    assert(!html.includes('\u2014'), `GET ${route} contains zero em dashes`);
+  }
 
   // 3. SEO endpoints
   const robotsRes = await fetch(`${baseUrl}/robots.txt`);
@@ -51,7 +54,9 @@ async function run() {
   const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
   const sitemapXml = await sitemapRes.text();
   assert(sitemapRes.status === 200, 'GET /sitemap.xml returns 200', `got ${sitemapRes.status}`);
-  assert(sitemapXml.includes('/shop'), 'sitemap.xml lists /shop');
+  for (const path of ['/shop', '/panchakarma-matara', '/orthopedic-ayurveda', '/katuwana-dispensary']) {
+    assert(sitemapXml.includes(path), `sitemap.xml lists ${path}`);
+  }
 
   // 4. Branded 404
   const notFoundRes = await fetch(`${baseUrl}/smoke-test-missing-route-404`);

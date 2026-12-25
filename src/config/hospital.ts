@@ -57,6 +57,45 @@ export interface HerbalProduct {
   featured?: boolean;
 }
 
+export interface ServiceLandingPage {
+  slug: 'panchakarma-matara' | 'orthopedic-ayurveda' | 'katuwana-dispensary';
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
+  eyebrowEn: string;
+  eyebrowSi: string;
+  titleEn: string;
+  titleSi: string;
+  leadEn: string;
+  leadSi: string;
+  heroImage: string;
+  heroAltEn: string;
+  whatsappPrefillEn: string;
+  whatsappPrefillSi: string;
+  highlights: Array<{
+    titleEn: string;
+    titleSi: string;
+    descEn: string;
+    descSi: string;
+  }>;
+  processTitleEn: string;
+  processTitleSi: string;
+  steps: Array<{
+    titleEn: string;
+    titleSi: string;
+    descEn: string;
+    descSi: string;
+  }>;
+  showPackages?: boolean;
+  branchIndex?: number;
+  faqs: Array<{
+    qEn: string;
+    qSi: string;
+    aEn: string;
+    aSi: string;
+  }>;
+}
+
 export const HOSPITAL_SITE = {
   siteUrl: 'https://sithsuwa.com',
   timezone: 'Asia/Colombo',
@@ -533,6 +572,342 @@ export const HOSPITAL_SITE = {
       aSi: 'ඔව්. සාම්ප්‍රදායික ආයුර්වේද ඖෂධ සහ ප්‍රතිශක්ති පේයාව මාතර සහ කටුවන ඖෂධශාලා වෙතින් විවෘත වේලාවන්හිදී ලබාගත හැක.',
     },
   ],
+  landingPages: {
+    'panchakarma-matara': {
+      slug: 'panchakarma-matara',
+      metaTitle: 'Panchakarma Therapy & Residential Retreat in Matara | Sithsuwa Hospital',
+      metaDescription:
+        'Doctor-supervised 3, 7, 14, and 21-day Panchakarma therapy packages in Matara, Sri Lanka. Shirodhara, Abhyanga, Kati Basti, Sweda steam baths, and calm residential rooms with Pathya meals.',
+      keywords: [
+        'Panchakarma Matara',
+        'Panchakarma packages Sri Lanka',
+        'Shirodhara Matara',
+        'Ayurveda residential retreat Matara',
+        'Kati Basti Southern Province',
+        'Sithsuwa Panchakarma',
+      ],
+      eyebrowEn: 'Matara Main Hospital · Dedicated Panchakarma Suite',
+      eyebrowSi: 'මාතර ප්‍රධාන රෝහල · විශේෂ පංචකර්ම ඒකකය',
+      titleEn: 'Authentic Panchakarma Therapy in Matara',
+      titleSi: 'මාතර සාම්ප්‍රදායික පංචකර්ම ප්‍රතිකාර ඒකකය',
+      leadEn:
+        'Physician-guided detoxification, nervous system restoration, and residential healing programs at No. 45, Elawella Road, Matara. Designed for local patients and families abroad arranging trusted care for parents.',
+      leadSi:
+        'වෛද්‍ය අධීක්ෂණය යටතේ ශරීරය පිරිසිදු කිරීමේ, ස්නායු සුවපත් කිරීමේ සහ නේවාසික පංචකර්ම ප්‍රතිකාර මාලාවන් මාතර ඇළවේල්ල පාරේ ප්‍රධාන රෝහලේදී ලබාගත හැක.',
+      heroImage: '/assets/panchakarma-shirodhara.jpg',
+      heroAltEn: 'Shirodhara and traditional Panchakarma therapy suite at Sithsuwa Hospital Matara',
+      whatsappPrefillEn:
+        'Hello Sithsuwa Hospital, I would like to inquire about Panchakarma therapy packages in Matara.',
+      whatsappPrefillSi:
+        'ආයුබෝවන් සිත්සුව රෝහල, මාතර පංචකර්ම ප්‍රතිකාර පැකේජ පිළිබඳ විස්තර දැනගැනීමට අවශ්‍යයි.',
+      highlights: [
+        {
+          titleEn: 'Senior Physician Supervision',
+          titleSi: 'විශේෂඥ වෛද්‍ය අධීක්ෂණය',
+          descEn:
+            'Every Panchakarma course starts with a full Prakriti and medical assessment by Dr. Ajith Upali Ranaweera or Dr. D. P. L. N. Nimalsooriya.',
+          descSi:
+            'සෑම පංචකර්ම වැඩසටහනක්ම උපාධිධාරී හා පාරම්පරික වෛද්‍යවරුන්ගේ සෘජු පරීක්ෂාව සහ අධීක්ෂණය යටතේ සිදු කෙරේ.',
+        },
+        {
+          titleEn: 'Outpatient or Residential Stay',
+          titleSi: 'බාහිර හෝ නේවාසික ප්‍රතිකාර',
+          descEn:
+            'Choose daily outpatient visits or stay in calm residential inpatient rooms with freshly prepared Pathya Ayurvedic meals.',
+          descSi:
+            'දෛනිකව පැමිණ ප්‍රතිකාර ලබාගැනීමට හෝ පත්‍ය ආහාර සහිත සුවපහසු නේවාසික කාමරවල නැවතී ප්‍රතිකාර ලබාගැනීමට පහසුකම් ඇත.',
+        },
+        {
+          titleEn: 'Easy Coordination for Overseas Families',
+          titleSi: 'විදේශගත පවුල් සඳහා පහසු සම්බන්ධීකරණය',
+          descEn:
+            'Children living in Australia, the UK, Europe, or the Middle East can coordinate consultations, schedules, and progress updates directly over WhatsApp.',
+          descSi:
+            'විදේශගතව සිටින දරුවන්ට තම දෙමාපියන් සඳහා ප්‍රතිකාර වෙන්කරවා ගැනීම සහ තොරතුරු ලබාගැනීම WhatsApp මඟින් පහසුවෙන් කළ හැක.',
+        },
+      ],
+      processTitleEn: 'Core Panchakarma Therapies Included',
+      processTitleSi: 'ප්‍රධාන පංචකර්ම ප්‍රතිකාර ක්‍රම',
+      steps: [
+        {
+          titleEn: 'Taila Abhyanga & Sweda Steam',
+          titleSi: 'තෛල අභ්‍යංග සහ ස්වේද කර්ම',
+          descEn:
+            'Warm medicated herbal oils tailored to your constitution followed by herbal steam baths to loosen deep stiffness and improve circulation.',
+          descSi:
+            'ශරීර ස්වභාවයට ගැලපෙන ඖෂධීය තෛල සම්බාහනය සහ ඖෂධීය වාෂ්ප ස්නානය මඟින් වේදනා සහ තෙහෙට්ටුව සමනය කරයි.',
+        },
+        {
+          titleEn: 'Shirodhara & Nasya Karma',
+          titleSi: 'ශිරෝධාරා සහ නශ්‍ය කර්ම',
+          descEn:
+            'Continuous warm herbal oil stream over the forehead and classical nasal therapies for sleep, stress relief, sinus clarity, and migraines.',
+          descSi:
+            'නින්ද නොයාම, මානසික ආතතිය, පීනස සහ හිසරදය සමනය සඳහා ශිරෝධාරා සහ නශ්‍ය කර්ම ප්‍රතිකාර.',
+        },
+        {
+          titleEn: 'Kati Basti & Joint Poultices',
+          titleSi: 'කටි වස්ති සහ පත්තු ප්‍රතිකාර',
+          descEn:
+            'Targeted warm medicated oil pooling over the lower back, neck, or knees paired with traditional Paththu and Thavili therapy.',
+          descSi:
+            'කොඳු ඇට පෙළ, ගෙල සහ දණහිස් වේදනා සඳහා විශේෂ කටි වස්ති, තැවිලි සහ ඖෂධීය පත්තු ප්‍රතිකාර.',
+        },
+        {
+          titleEn: 'Personalized Kashaya & Pathya Diet',
+          titleSi: 'පෞද්ගලික ඖෂධ සහ පත්‍ය ආහාර',
+          descEn:
+            'Freshly prepared internal herbal decoctions and light digestible meals matched to each phase of recovery.',
+          descSi:
+            'රෝගී තත්ත්වයට අනුකූලව නැවුම් කෂාය වර්ග සහ ශරීරයට හිතකර පත්‍ය ආහාර වේල් සැලසුම් කරයි.',
+        },
+      ],
+      showPackages: true,
+      branchIndex: 0,
+      faqs: [
+        {
+          qEn: 'How long should a Panchakarma program be?',
+          qSi: 'පංචකර්ම වැඩසටහනක් කොපමණ දින ගණනක් පවතීද?',
+          aEn: 'We offer structured 3-day, 7-day, 14-day, and 21-day programs. A 3 to 7-day course suits stress relief and rejuvenation, while 14 to 21 days is recommended for chronic spine, joint, or neurological recovery.',
+          aSi: 'දින 3, 7, 14 සහ 21 ලෙස වැඩසටහන් පවතී. මානසික සුවතාව සඳහා දින 3-7 ක්ද, දිගුකාලීන කොඳු ඇට පෙළ හෝ සන්ධි ප්‍රතිකාර සඳහා දින 14-21 ක්ද නිර්දේශ කෙරේ.',
+        },
+        {
+          qEn: 'Can I book a residential room for my parents from abroad?',
+          qSi: 'විදේශයේ සිට දෙමාපියන් සඳහා නේවාසික කාමරයක් වෙන්කරවා ගත හැකිද?',
+          aEn: 'Yes. Message us on WhatsApp with recent medical reports or X-rays. Our doctors will review suitability, suggest the right package duration, and confirm room availability in Matara.',
+          aSi: 'ඔව්. මෑත කාලීන වෛද්‍ය වාර්තා WhatsApp මඟින් එවා වෛද්‍ය උපදෙස් ලබාගෙන මාතර නේවාසික කාමර වෙන්කරවා ගත හැක.',
+        },
+        {
+          qEn: 'Are meals included with residential inpatient stays?',
+          qSi: 'නේවාසික ප්‍රතිකාර සඳහා ආහාර ඇතුළත්ද?',
+          aEn: 'Yes. Residential stays include tailored Pathya Ayurvedic meals prepared to support your specific treatment plan.',
+          aSi: 'ඔව්. ප්‍රතිකාර ක්‍රමයට ගැලපෙන පත්‍ය ආයුර්වේද ආහාර වේල් නේවාසික රෝගීන් සඳහා සපයනු ලැබේ.',
+        },
+      ],
+    },
+    'orthopedic-ayurveda': {
+      slug: 'orthopedic-ayurveda',
+      metaTitle: 'Ayurvedic Orthopedic, Kadum Bidum & Sciatica Care in Matara | Sithsuwa Hospital',
+      metaDescription:
+        'Traditional Gampaha Siddhayurveda orthopedic bone-setting (Kadum Bidum), fracture rehabilitation, sciatica, lumbar disc pain, cervical spondylosis, and arthritis treatment in Matara and Katuwana.',
+      keywords: [
+        'Kadum Bidum Matara',
+        'Ayurveda bone setting Matara',
+        'sciatica Ayurveda Sri Lanka',
+        'Ayurvedic fracture treatment Southern Province',
+        'back pain arthritis Ayurveda Matara',
+        'Sithsuwa orthopedic Ayurveda',
+      ],
+      eyebrowEn: 'Traditional Bone Setting · Spine & Joint Rehabilitation',
+      eyebrowSi: 'සාම්ප්‍රදායික කැඩුම් බිඳුම් · කොඳු ඇට පෙළ සහ සන්ධි ප්‍රතිකාර',
+      titleEn: 'Orthopedic Ayurveda, Kadum Bidum & Sciatica Care',
+      titleSi: 'කැඩුම් බිඳුම්, කොඳු ඇට පෙළ සහ සන්ධි ආයුර්වේද ප්‍රතිකාර',
+      leadEn:
+        'Multi-generational Gampaha Siddhayurveda expertise in fractures, ligament injuries, lumbar sciatica, disc bulges, cervical spondylosis, osteoarthritis, and post-surgical mobility recovery.',
+      leadSi:
+        'පරම්පරා ගණනාවක ගම්පහ සිද්ධායුර්වේද දැනුමින් අස්ථි බිඳීම්, කැඩුම් බිඳුම්, සයටිකා, කොඳු ඇට පෙළේ වේදනා, ආතරයිටිස් සහ සන්ධි රෝග සඳහා විශ්වාසනීය ප්‍රතිකාර.',
+      heroImage: '/assets/treatment-bone-setting.jpg',
+      heroAltEn: 'Traditional Ayurvedic orthopedic care, herbal pastes, and bone setting at Sithsuwa Hospital',
+      whatsappPrefillEn:
+        'Hello Sithsuwa Hospital, I would like to consult about orthopedic, Kadum Bidum, sciatica, or joint treatment.',
+      whatsappPrefillSi:
+        'ආයුබෝවන් සිත්සුව රෝහල, කැඩුම් බිඳුම්, කොඳු ඇට පෙළ හෝ සන්ධි ප්‍රතිකාර පිළිබඳ විමසීමට අවශ්‍යයි.',
+      highlights: [
+        {
+          titleEn: 'Fractures & Sports Injuries (Kadum Bidum)',
+          titleSi: 'අස්ථි බිඳීම් සහ කැඩුම් බිඳුම්',
+          descEn:
+            'Careful assessment using your X-rays combined with traditional herbal Paththu pastes, protective splinting, and guided mobility recovery.',
+          descSi:
+            'X-ray වාර්තා පරීක්ෂා කර සාම්ප්‍රදායික ඖෂධීය පත්තු, තැවිලි සහ සුරක්ෂිත බැඳුම් ක්‍රම මඟින් ක්‍රමානුකූලව සුවපත් කිරීම.',
+        },
+        {
+          titleEn: 'Sciatica, Lumbar & Cervical Spine',
+          titleSi: 'සයටිකා, කොඳු ඇට පෙළ සහ ගෙල වේදනා',
+          descEn:
+            'Structured courses combining Kati Basti, Greeva Basti, warm medicated oil therapy, and internal Vata-balancing decoctions.',
+          descSi:
+            'කටි වස්ති, ග්‍රීවා වස්ති, ඖෂධීය තෛල ප්‍රතිකාර සහ වාත සමන කෂාය මඟින් දිගුකාලීන කොන්දේ සහ ගෙල වේදනා සමනය.',
+        },
+        {
+          titleEn: 'Arthritis, Knee & Stroke Rehabilitation',
+          titleSi: 'සන්ධි වාත, දණහිස් සහ අංශභාග පුනරුත්ථාපනය',
+          descEn:
+            'Multi-week outpatient or inpatient ward programs to reduce joint swelling, restore walking confidence, and rebuild nerve strength.',
+          descSi:
+            'සන්ධි ඉදිමුම අඩු කිරීමට, ඇවිදීමේ හැකියාව වැඩිදියුණු කිරීමට සහ ස්නායු ශක්තිමත් කිරීමට නේවාසික සහ බාහිර ප්‍රතිකාර.',
+        },
+      ],
+      processTitleEn: 'How Your Orthopedic & Spine Care Works',
+      processTitleSi: 'ප්‍රතිකාර ක්‍රියාවලිය සිදුවන ආකාරය',
+      steps: [
+        {
+          titleEn: '1. Clinical Review & Scan Check',
+          titleSi: '1. වෛද්‍ය පරීක්ෂාව සහ වාර්තා විමසුම',
+          descEn:
+            'Bring existing X-rays, MRI/CT scans, or discharge summaries. Our physicians examine alignment, swelling, nerve signs, and safety first.',
+          descSi:
+            'ඔබ සතු X-ray, MRI හෝ වෛද්‍ය වාර්තා රැගෙන එන්න. වෛද්‍යවරුන් සියල්ල පරීක්ෂා කර ආරක්ෂිතම ප්‍රතිකාර සැලැස්ම තීරණය කරයි.',
+        },
+        {
+          titleEn: '2. Paththu, Thavili & Medicated Oils',
+          titleSi: '2. ඖෂධීය පත්තු, තැවිලි සහ තෛල',
+          descEn:
+            'Freshly ground herbal pastes, warm poultices, and classical orthopedic oils calm inflammation and promote tissue healing.',
+          descSi:
+            'නැවුම් ඖෂධීය පත්තු, උණුසුම් තැවිලි සහ සාම්ප්‍රදායික තෛල වර්ග මඟින් ඉදිමුම සහ වේදනාව අඩු කරයි.',
+        },
+        {
+          titleEn: '3. Targeted Spine & Joint Courses',
+          titleSi: '3. ක්‍රමානුකූල ප්‍රතිකාර මාලාව',
+          descEn:
+            'Depending on severity, follow scheduled outpatient dressings or stay in our Matara inpatient unit for twice-daily supervised care.',
+          descSi:
+            'රෝගී තත්ත්වය අනුව බාහිරව පැමිණ හෝ මාතර නේවාසික ඒකකයේ නැවතී දිනකට දෙවරක් ප්‍රතිකාර ලබාගත හැක.',
+        },
+        {
+          titleEn: '4. Guided Recovery & Medical Reports',
+          titleSi: '4. සුවපත් වීමේ උපදෙස් සහ වෛද්‍ය වාර්තා',
+          descEn:
+            'Receive clear home-care guidance, herbal follow-up medicines, and official hospital medical reports or bills when needed for workplace or insurance records.',
+          descSi:
+            'නිවසේදී අනුගමනය කළ යුතු උපදෙස්, ඖෂධ සහ අවශ්‍ය විටෙක නිල වෛද්‍ය වාර්තා ලබාගත හැක.',
+        },
+      ],
+      branchIndex: 0,
+      faqs: [
+        {
+          qEn: 'Should I bring my X-ray or MRI scan before starting treatment?',
+          qSi: 'ප්‍රතිකාර ආරම්භ කිරීමට පෙර X-ray හෝ MRI වාර්තා රැගෙන ආ යුතුද?',
+          aEn: 'Yes. Bringing your latest X-ray, MRI, or hospital report helps our physicians evaluate bone alignment and disc condition accurately before recommending any hands-on therapy.',
+          aSi: 'ඔව්. මෑත කාලීන X-ray හෝ MRI වාර්තා රැගෙන ඒම නිවැරදි සහ ආරක්ෂිත ප්‍රතිකාර සැලසුම් කිරීමට ඉතා වැදගත් වේ.',
+        },
+        {
+          qEn: 'Can post-accident or stroke patients stay at Matara hospital?',
+          qSi: 'අනතුරුවලින් පසු හෝ අංශභාග රෝගීන්ට මාතර රෝහලේ නේවාසිකව ප්‍රතිකාර ගත හැකිද?',
+          aEn: 'Yes. Our Matara Main Hospital has residential patient rooms with Pathya meals and daily morning and evening supervised therapy sessions.',
+          aSi: 'ඔව්. මාතර ප්‍රධාන රෝහලේ පත්‍ය ආහාර සහ උදේ සවස ප්‍රතිකාර සහිත නේවාසික කාමර පහසුකම් ඇත.',
+        },
+        {
+          qEn: 'Are orthopedic consultations available in Katuwana as well?',
+          qSi: 'කටුවන ශාඛාවේදීත් කැඩුම් බිඳුම් ප්‍රතිකාර ලබාගත හැකිද?',
+          aEn: 'Yes. Outpatient orthopedic consultations, herbal pastes, and follow-up care are available at Katuwana on Monday, Wednesday, and Saturday (8:00 AM - 6:00 PM).',
+          aSi: 'ඔව්. සඳුදා, බදාදා සහ සෙනසුරාදා දිනවල පෙ.ව. 8.00 - ප.ව. 6.00 දක්වා කටුවන ශාඛාවේදී බාහිර ප්‍රතිකාර ලබාගත හැක.',
+        },
+      ],
+    },
+    'katuwana-dispensary': {
+      slug: 'katuwana-dispensary',
+      metaTitle: 'Sithsuwa Ayurveda Dispensary Katuwana | Middeniya Road, Katuwana',
+      metaDescription:
+        'Visit Sithsuwa Gampaha Siddhayurveda Outpatient Dispensary on Middeniya Road, Katuwana. Open Monday, Wednesday & Saturday (8:00 AM - 6:00 PM) for Ayurvedic consultations, Kadum Bidum, and fresh herbal medicines.',
+      keywords: [
+        'Katuwana Ayurveda',
+        'Sithsuwa Katuwana',
+        'Gampaha Siddhayurveda Katuwana',
+        'Ayurveda dispensary Walasmulla Middeniya',
+        'Kadum Bidum Katuwana',
+        'Ayurveda doctor Hambantota',
+      ],
+      eyebrowEn: 'Hambantota District · Middeniya Road, Katuwana',
+      eyebrowSi: 'හම්බන්තොට දිස්ත්‍රික්කය · මිද්දෙණිය පාර, කටුවන',
+      titleEn: 'Sithsuwa Outpatient Dispensary, Katuwana',
+      titleSi: 'සිත්සුව ගම්පහ සිද්ධායුර්වේද බෙහෙත් ශාලාව, කටුවන',
+      leadEn:
+        'Our ancestral village outpatient dispensary serving Katuwana, Walasmulla, Middeniya, and surrounding communities with authentic Gampaha Siddhayurveda consultations and fresh herbal formulations.',
+      leadSi:
+        'කටුවන, වලස්මුල්ල, මිද්දෙණිය සහ අවට ප්‍රදේශවාසීන් වෙනුවෙන් පරම්පරා ගණනාවක් පුරා සේවය සපයන සාම්ප්‍රදායික ගම්පහ සිද්ධායුර්වේද බාහිර රෝගී ප්‍රතිකාර අංශය.',
+      heroImage: '/assets/branch-katuwana.jpg',
+      heroAltEn: 'Sithsuwa Gampaha Siddhayurveda Outpatient Dispensary on Middeniya Road, Katuwana',
+      whatsappPrefillEn:
+        'Hello Sithsuwa Hospital, I would like to confirm Katuwana dispensary clinic hours and consultations.',
+      whatsappPrefillSi:
+        'ආයුබෝවන් සිත්සුව රෝහල, කටුවන බෙහෙත් ශාලාවේ ප්‍රතිකාර වේලාවන් පිළිබඳ විමසීමට අවශ්‍යයි.',
+      highlights: [
+        {
+          titleEn: 'Open Mon, Wed & Sat (8 AM - 6 PM)',
+          titleSi: 'සඳුදා, බදාදා සහ සෙනසුරාදා (පෙ.ව. 8 - ප.ව. 6)',
+          descEn:
+            'Conveniently open on Katuwana Pola days (Wednesday and Saturday) plus Monday so families from nearby towns can visit easily. Closed on Poya days.',
+          descSi:
+            'කටුවන පොළ දින වන බදාදා සහ සෙනසුරාදා මෙන්ම සඳුදා දිනවලද විවෘතය. පුර පසළොස්වක පොහොය දිනවල වසා ඇත.',
+        },
+        {
+          titleEn: 'OPD Consultations & Herbal Dispensary',
+          titleSi: 'බාහිර රෝගී ප්‍රතිකාර සහ ඖෂධශාලාව',
+          descEn:
+            'Walk-in consultations with Dr. Ajith Upali Ranaweera for fractures, joint pain, sciatica, sinusitis, digestive care, and classical herbal medicines including Prathishakthi Peyawa.',
+          descSi:
+            'කැඩුම් බිඳුම්, සන්ධි වේදනා, සයටිකා, පීනස, ගැස්ට්‍රයිටිස් ඇතුළු සර්වාංග රෝග ප්‍රතිකාර සහ ප්‍රතිශක්ති පේයාව ඇතුළු ඖෂධ.',
+        },
+        {
+          titleEn: 'Direct Link to Matara Inpatient Hospital',
+          titleSi: 'මාතර ප්‍රධාන රෝහල සමඟ සෘජු සම්බන්ධතාව',
+          descEn:
+            'Patients requiring overnight inpatient rooms or full Panchakarma therapy are smoothly coordinated with our Matara Main Hospital.',
+          descSi:
+            'නේවාසික ප්‍රතිකාර හෝ සම්පූර්ණ පංචකර්ම වැඩසටහන් අවශ්‍ය රෝගීන් සඳහා මාතර ප්‍රධාන රෝහල සමඟ සෘජු සම්බන්ධීකරණය.',
+        },
+      ],
+      processTitleEn: 'Visiting Katuwana Dispensary',
+      processTitleSi: 'කටුවන බෙහෙත් ශාලාවට පැමිණීමට පෙර',
+      steps: [
+        {
+          titleEn: 'Easy Roadside Location',
+          titleSi: 'පහසු පිවිසුම',
+          descEn:
+            'Located directly on Walasmulla - Katuwana - Middeniya Road in Katuwana town with straightforward access by bus or vehicle.',
+          descSi:
+            'වලස්මුල්ල - කටුවන - මිද්දෙණිය ප්‍රධාන මාර්ගයට මුහුණලා කටුවන නගරයේ පිහිටා ඇත.',
+        },
+        {
+          titleEn: 'Walk-In During Clinic Days',
+          titleSi: 'විවෘත දිනවල සෘජුවම පැමිණෙන්න',
+          descEn:
+            'No complicated booking needed for routine outpatient consultations on Monday, Wednesday, or Saturday between 8:00 AM and 6:00 PM.',
+          descSi:
+            'සඳුදා, බදාදා හෝ සෙනසුරාදා පෙ.ව. 8.00 සිට ප.ව. 6.00 දක්වා බාහිර රෝගී ප්‍රතිකාර සඳහා පැමිණිය හැක.',
+        },
+        {
+          titleEn: 'Call Before Long Trips',
+          titleSi: 'දුර සිට පැමිණීමට පෙර අමතන්න',
+          descEn:
+            'Traveling from Walasmulla, Tangalle, Embilipitiya, or Middeniya? Call or WhatsApp +94 71 830 1571 to confirm before setting off.',
+          descSi:
+            'වලස්මුල්ල, තංගල්ල, ඇඹිලිපිටිය හෝ මිද්දෙණිය වැනි දුර ප්‍රදේශවලින් පැමිණේ නම් පෙර දුරකථනයෙන් විමසා පැමිණීම වඩාත් පහසුය.',
+        },
+        {
+          titleEn: 'Freshly Dispensed Herbal Remedies',
+          titleSi: 'නැවුම් ආයුර්වේද ඖෂධ',
+          descEn:
+            'Prescribed Kashaya, oils, Churna, balms, and Prathishakthi Peyawa are dispensed directly at the counter with clear Sinhala dosage guidance.',
+          descSi:
+            'වෛද්‍යවරයා නිර්දේශ කරන කෂාය, තෛල, චූර්ණ සහ ප්‍රතිශක්ති පේයාව පැහැදිලි භාවිත උපදෙස් සමඟ එවෙලේම ලබාගත හැක.',
+        },
+      ],
+      branchIndex: 1,
+      faqs: [
+        {
+          qEn: 'Which days is Sithsuwa Katuwana open?',
+          qSi: 'කටුවන බෙහෙත් ශාලාව විවෘත දින මොනවාද?',
+          aEn: 'Katuwana Outpatient Dispensary is open on Monday, Wednesday, and Saturday from 8:00 AM to 6:00 PM. It is closed on Tuesday, Thursday, Friday, Sunday, and Full Moon Poya Days.',
+          aSi: 'සඳුදා, බදාදා සහ සෙනසුරාදා පෙ.ව. 8.00 සිට ප.ව. 6.00 දක්වා විවෘතය. අඟහරුවාදා, බ්‍රහස්පතින්දා, සිකුරාදා, ඉරිදා සහ පොහොය දිනවල වසා ඇත.',
+        },
+        {
+          qEn: 'What if I need care on Tuesday, Thursday, Friday, or Sunday?',
+          qSi: 'අඟහරුවාදා, බ්‍රහස්පතින්දා, සිකුරාදා හෝ ඉරිදා ප්‍රතිකාර අවශ්‍ය නම් කුමක් කළ යුතුද?',
+          aEn: 'Our Matara Main Hospital (No. 45, Elawella Road, Matara) is open Monday to Friday and Sunday from 8:00 AM to 8:00 PM, and Saturday 6:00 PM to 8:00 PM.',
+          aSi: 'මාතර ප්‍රධාන රෝහල (නො. 45, ඇළවේල්ල පාර) සඳුදා සිට සිකුරාදා සහ ඉරිදා පෙ.ව. 8.00 - ප.ව. 8.00 දක්වාත්, සෙනසුරාදා ප.ව. 6.00 - 8.00 දක්වාත් විවෘතය.',
+        },
+        {
+          qEn: 'Can I buy Prathishakthi Peyawa at the Katuwana branch?',
+          qSi: 'කටුවන ශාඛාවෙන් ප්‍රතිශක්ති පේයාව ලබාගත හැකිද?',
+          aEn: 'Yes. Prathishakthi Peyawa and classical Sithsuwa herbal formulations are available at the Katuwana dispensary during open hours.',
+          aSi: 'ඔව්. කටුවන ඖෂධශාලාව විවෘත වේලාවන්හිදී ප්‍රතිශක්ති පේයාව ඇතුළු ඖෂධ ලබාගත හැක.',
+        },
+      ],
+    },
+  } as Record<'panchakarma-matara' | 'orthopedic-ayurveda' | 'katuwana-dispensary', ServiceLandingPage>,
 };
 
 export function getWhatsAppHref(lang: 'en' | 'si'): string {

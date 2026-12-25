@@ -2,6 +2,15 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.0] - 2026-12-26
+### Added
+- Added 3 bilingual (English / සිංහල) static SEO landing pages powered by modular `HOSPITAL_SITE.landingPages` config and shared `ServiceLandingClient`:
+  - `/panchakarma-matara`: residential & outpatient 3/7/14/21-day Panchakarma packages, overseas family coordination, and targeted FAQs.
+  - `/orthopedic-ayurveda`: traditional Kadum Bidum bone-setting, fractures, sciatica, spine, arthritis, and inpatient recovery guide.
+  - `/katuwana-dispensary`: ancestral Katuwana branch guide (Middeniya Road, Mon/Wed/Sat 8 AM - 6 PM pola-day hours, directions, and Matara inpatient link).
+- Added per-page canonical metadata, OpenGraph tags, and `BreadcrumbList` + `MedicalWebPage` + `FAQPage` JSON-LD structured data (`src/lib/landing-seo.ts`).
+- Added all 3 routes to `sitemap.ts`, internal footer links on the homepage, and automated HTTP/CSP/leak/em-dash assertions in `scripts/smoke-test.mjs`.
+
 ## [1.4.1] - 2026-12-25
 ### Security & Operations
 - Added `Content-Security-Policy` header in `next.config.ts` tailored for Next.js static rendering, Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`), and same-origin Vercel Analytics with production `upgrade-insecure-requests`.

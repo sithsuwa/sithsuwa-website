@@ -876,7 +876,7 @@ export default function HospitalPublicWebsite() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={waHref}
               target="_blank"
@@ -894,6 +894,20 @@ export default function HospitalPublicWebsite() {
               Facebook
             </a>
           </div>
+        </div>
+        <div className="mx-auto mt-8 flex max-w-[var(--site-section-max)] flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 px-4 pt-6 text-xs text-emerald-200/80 sm:px-6 lg:px-10 2xl:px-12">
+          <Link href="/panchakarma-matara" className="hover:text-white hover:underline">
+            {si ? 'මාතර පංචකර්ම ප්‍රතිකාර' : 'Panchakarma in Matara'}
+          </Link>
+          <Link href="/orthopedic-ayurveda" className="hover:text-white hover:underline">
+            {si ? 'කැඩුම් බිඳුම් සහ සයටිකා' : 'Orthopedic & Kadum Bidum Care'}
+          </Link>
+          <Link href="/katuwana-dispensary" className="hover:text-white hover:underline">
+            {si ? 'කටුවන බෙහෙත් ශාලාව' : 'Katuwana Dispensary'}
+          </Link>
+          <Link href="/shop" className="hover:text-white hover:underline">
+            {si ? 'සිත්සුව ඖෂධ සාප්පුව' : 'Herbal Dispensary & Shop'}
+          </Link>
         </div>
       </footer>
     </div>
