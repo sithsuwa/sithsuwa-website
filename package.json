@@ -1,6 +1,6 @@
 {
   "name": "clinic-marketing-website",
-  "version": "1.3.5",
+  "version": "1.4.0",
   "private": true,
   "description": "Standalone modular bilingual public marketing website for healthcare clinics and hospitals",
   "scripts": {

@@ -2,6 +2,15 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.4.0] - 2026-12-25
+### Security & Performance
+- Added HTTP security headers (`Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`) and asset caching headers in `next.config.ts`.
+- Compressed all 18 local photographs in `public/assets/` to progressive web-optimized JPEGs (total asset payload reduced from 13.1 MB to 2.4 MB, an 81.5% reduction for fast Sri Lankan mobile loading).
+### Improved
+- Split `/shop` into a Server Component wrapper (`shop/page.tsx`) with dedicated SEO metadata and `/shop` canonical URL plus `ShopClient.tsx`.
+- Added Escape-key dismissal and scroll locking to the `/shop` inquiry drawer and Escape dismissal to the mobile navigation menu; synced `<html lang>` dynamically when switching between English and Sinhala.
+- Added a branded custom `not-found.tsx` 404 page matching the sanctuary design.
+
 ## [1.3.5] - 2026-12-25
 ### Improved
 - Removed `REG NO. MTR/1/9516` from the hero badge and editorial trust strip so it appears only in the bottom footer.

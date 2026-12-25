@@ -119,6 +119,19 @@ export default function HospitalPublicWebsite() {
   const waHref = getWhatsAppHref(lang);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
     const compute = () => {
       const next: Record<string, boolean> = {};
       for (const br of HOSPITAL_SITE.branches) {
