@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.2] - 2026-12-25
+### Updated
+- Replaced placeholder physician portraits (`public/assets/doctor-ajith.jpg` and `public/assets/doctor-lakshmi.jpg`) with retouched real portraits of Dr. Ajith Upali Ranaweera and Dr. D. P. L. N. Nimalsooriya in cohesive Ayurvedic clinic lighting and attire.
+- Updated `public/assets/README.md` status for both physician portraits.
+
 ## [1.3.1] - 2026-12-24
 ### Improved
 - Removed the Play/Pause button from `ProductCarousel` so the herbal product slideshow advances continuously and smoothly every `4.8s` with stacked crossfade image transitions (`scale-[1.03]` / `opacity` over `700ms`) and gentle text entrance (`ws-hero-enter`). Manual clicks reset the timer cleanly so slides never double-jump.

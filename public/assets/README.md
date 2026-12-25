@@ -19,8 +19,8 @@ To replace any image with a real hospital photograph, save the new file using th
 | `product-triphala-churna.jpg` | Portrait 3:4 | Carousel & Shop (`SS-004`) | Replace temp copy with real Triphala Churna pack/bowl photo |
 | `product-kashaya-pack.jpg` | Portrait 3:4 | Carousel & Shop (`SS-005`) | Replace temp copy with real prepared Kashaya herb pack photo |
 | `product-hair-oil.jpg` | Portrait 3:4 | Carousel & Shop (`SS-007`) | Replace temp copy with real Kesha hair oil bottle photo |
-| `doctor-ajith.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. Ajith Upali Ranaweera |
-| `doctor-lakshmi.jpg` | Portrait 4:5 | Consultant Physicians section | Clear, warm head-and-shoulders portrait of Dr. D. P. L. N. Nimalsooriya |
+| `doctor-ajith.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. Ajith Upali Ranaweera) |
+| `doctor-lakshmi.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. D. P. L. N. Nimalsooriya) |
 | `branch-matara.jpg` | Landscape 16:9 | Matara branch card | Exterior photo of Matara Main Hospital & signboard on Elawella Road |
 | `branch-katuwana.jpg` | Landscape 16:9 | Katuwana branch card | Exterior photo of Katuwana Outpatient Dispensary on Middeniya Road |
 | `sithsuwa-badge.png` | Square 1:1 PNG | Hero emblem crest | Official hospital circular badge (keep transparent background) |
