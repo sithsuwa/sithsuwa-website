@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.5] - 2026-12-25
+### Improved
+- Removed `REG NO. MTR/1/9516` from the hero badge and editorial trust strip so it appears only in the bottom footer.
+- Retouched and perspective-corrected both real branch exterior photos (`public/assets/branch-matara.jpg` and `public/assets/branch-katuwana.jpg`) to clean 16:9 daylight architectural framing with clutter, wires, stains, and stickers removed.
+
 ## [1.3.4] - 2026-12-25
 ### Updated
 - Replaced placeholder branch photos (`public/assets/branch-matara.jpg` and `public/assets/branch-katuwana.jpg`) with real public Google Maps exterior photographs showing both branch facades and signboards.

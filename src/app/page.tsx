@@ -375,7 +375,9 @@ export default function HospitalPublicWebsite() {
             <div className="max-w-2xl">
               <div className="ws-hero-enter inline-flex items-center gap-2 rounded-full border border-[var(--site-gold)]/35 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-emerald-100/95">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--site-gold-light)]" aria-hidden="true" />
-                <span>{HOSPITAL_SITE.registrationNo}</span>
+                <span className={si ? 'sinhala-safe' : ''}>
+                  {si ? 'දකුණු ලකේ ගම්පහ සිද්ධායුර්වේද සේවාව' : 'Gampaha Siddhayurveda · Southern Sri Lanka'}
+                </span>
               </div>
 
               {/* Dual-script brand harmony: Sinhala in Noto Serif Sinhala, English in Cormorant Garamond */}
@@ -486,7 +488,7 @@ export default function HospitalPublicWebsite() {
             {[
               {
                 title: si ? 'ලියාපදිංචි රෝහල' : 'Registered Hospital',
-                sub: HOSPITAL_SITE.registrationNo,
+                sub: si ? 'අනුමත ආයුර්වේද වෛද්‍ය මධ්‍යස්ථානය' : 'Qualified Ayurvedic physicians',
               },
               {
                 title: si ? 'මාතර සහ කටුවන' : 'Matara & Katuwana',
