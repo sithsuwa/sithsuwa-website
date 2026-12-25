@@ -229,7 +229,7 @@ export function ServiceLandingClient({ page }: { page: ServiceLandingPage }) {
           <div className="grid items-center gap-6 overflow-hidden rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-white p-6 shadow-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:p-8">
             <div className="overflow-hidden rounded-xl border border-[var(--site-rule)]">
               <img
-                src={branch.image}
+                src={page.locationImage || branch.image}
                 alt={si ? branch.titleSi : branch.titleEn}
                 className="aspect-[16/10] w-full object-cover"
               />

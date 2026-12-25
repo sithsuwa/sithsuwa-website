@@ -88,6 +88,7 @@ export interface ServiceLandingPage {
   }>;
   showPackages?: boolean;
   branchIndex?: number;
+  locationImage?: string;
   faqs: Array<{
     qEn: string;
     qSi: string;
@@ -664,6 +665,7 @@ export const HOSPITAL_SITE = {
       ],
       showPackages: true,
       branchIndex: 0,
+      locationImage: '/assets/branch-matara-facade.jpg',
       faqs: [
         {
           qEn: 'How long should a Panchakarma program be?',

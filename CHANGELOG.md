@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.1] - 2026-12-26
+### Updated
+- Replaced `public/assets/branch-matara.jpg` with the new 2026 Matara hospital entrance bridge and green-and-red signboard photograph (overhead wires removed, soft morning sky, original signboard pixels preserved cleanly).
+- Added `public/assets/branch-matara-facade.jpg` (golden-hour blue-sky Matara hospital pillars and glass reception facade, cropped and color-graded with zero AI alteration) and wired it to `/panchakarma-matara`.
+
 ## [1.5.0] - 2026-12-26
 ### Added
 - Added 3 bilingual (English / සිංහල) static SEO landing pages powered by modular `HOSPITAL_SITE.landingPages` config and shared `ServiceLandingClient`:
