@@ -21,8 +21,8 @@ To replace any image with a real hospital photograph, save the new file using th
 | `product-hair-oil.jpg` | Portrait 3:4 | Carousel & Shop (`SS-007`) | Replace temp copy with real Kesha hair oil bottle photo |
 | `doctor-ajith.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. Ajith Upali Ranaweera) |
 | `doctor-lakshmi.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. D. P. L. N. Nimalsooriya) |
-| `branch-matara.jpg` | Landscape 16:9 | Matara branch & orthopedic cards | Installed (real 2026 Matara bridge entrance with crisp new green-and-red signboard, overhead wires removed) |
-| `branch-matara-facade.jpg` | Landscape 16:9 | Panchakarma Matara location card & GBP | Installed (real 2026 golden-hour Matara pillars & glass reception facade, zero AI alteration) |
+| `branch-matara.jpg` | Landscape 16:9 | Matara branch & orthopedic cards | Installed (editorial 2026 Matara bridge entrance, freshly washed bridge, wires removed, pixel-exact original signboard) |
+| `branch-matara-facade.jpg` | Landscape 16:9 | Panchakarma Matara location card & GBP | Installed (editorial golden-morning Matara colonial pillars & glass reception facade, clutter removed, exact real building) |
 | `branch-katuwana.jpg` | Landscape 16:9 | Katuwana branch card | Installed (real Google Maps exterior photo with signboard) |
 | `sithsuwa-badge.png` | Square 1:1 PNG | Hero emblem crest | Official hospital circular badge (keep transparent background) |
 | `letterhead-emblem.png` | Square 1:1 PNG | Header & footer logo | Official hospital emblem mark (keep transparent background) |

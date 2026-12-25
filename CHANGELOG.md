@@ -2,6 +2,11 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.2] - 2026-12-26
+### Improved
+- Elevated `public/assets/branch-matara.jpg` (`299 KB`) with a clean freshly washed concrete bridge, crisp white-and-terracotta walls, golden morning sky, tidy tropical canal bank, and pixel-exact original 2026 green-and-red hospital signboard.
+- Elevated `public/assets/branch-matara-facade.jpg` (`305 KB`) to editorial architectural photography (removed dangling porch wires, glass notices, and wheelchair; added subtle warm recessed ceiling lights and lush planters while preserving the exact real Matara building).
+
 ## [1.5.1] - 2026-12-26
 ### Updated
 - Replaced `public/assets/branch-matara.jpg` with the new 2026 Matara hospital entrance bridge and green-and-red signboard photograph (overhead wires removed, soft morning sky, original signboard pixels preserved cleanly).
