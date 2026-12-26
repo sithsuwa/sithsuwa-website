@@ -2,6 +2,10 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.3] - 2026-12-26
+### Changed
+- Removed the hero eyebrow pill (`Gampaha Siddhayurveda · Southern Sri Lanka`) from `src/app/page.tsx` for a cleaner dual-script hospital title opening.
+
 ## [1.5.2] - 2026-12-26
 ### Improved
 - Elevated `public/assets/branch-matara.jpg` (`299 KB`) with a clean freshly washed concrete bridge, crisp white-and-terracotta walls, golden morning sky, tidy tropical canal bank, and pixel-exact original 2026 green-and-red hospital signboard.

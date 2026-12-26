@@ -11,7 +11,6 @@ import {
   Menu,
   X,
   ExternalLink,
-  ShieldCheck,
   ChevronDown,
   Leaf,
 } from 'lucide-react';
@@ -386,15 +385,8 @@ export default function HospitalPublicWebsite() {
 
           <div className="relative mx-auto grid max-w-[var(--site-section-max)] items-center gap-10 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:px-10 lg:pt-24 lg:pb-28 2xl:gap-16 2xl:px-12">
             <div className="max-w-2xl">
-              <div className="ws-hero-enter inline-flex items-center gap-2 rounded-full border border-[var(--site-gold)]/35 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-emerald-100/95">
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--site-gold-light)]" aria-hidden="true" />
-                <span className={si ? 'sinhala-safe' : ''}>
-                  {si ? 'දකුණු ලකේ ගම්පහ සිද්ධායුර්වේද සේවාව' : 'Gampaha Siddhayurveda · Southern Sri Lanka'}
-                </span>
-              </div>
-
               {/* Dual-script brand harmony: Sinhala in Noto Serif Sinhala, English in Cormorant Garamond */}
-              <p className="ws-hero-enter-delay-1 sinhala-display mt-6 text-[1.45rem] font-medium text-[var(--site-gold-light)] sm:text-[1.95rem]">
+              <p className="ws-hero-enter sinhala-display text-[1.45rem] font-medium text-[var(--site-gold-light)] sm:text-[1.95rem]">
                 {HOSPITAL_SITE.nameSi}
               </p>
 
