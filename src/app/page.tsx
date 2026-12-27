@@ -784,6 +784,30 @@ export default function HospitalPublicWebsite() {
                 );
               })}
             </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:gap-8">
+              {HOSPITAL_SITE.branches.map((br, idx) => (
+                <Reveal key={`${br.code}-interior`} delayMs={idx * 80}>
+                  <figure className="ws-card-lift group overflow-hidden rounded-[var(--site-card-radius)] border border-[var(--site-rule)] bg-[var(--site-bg)]">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--site-bg-soft)]">
+                      <img
+                        src={br.secondaryImage}
+                        alt={si ? br.secondaryCaptionSi : br.secondaryCaptionEn}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <figcaption
+                      className={`px-5 py-3.5 text-xs font-medium text-[var(--site-ink-muted)] ${
+                        si ? 'sinhala-safe' : ''
+                      }`}
+                    >
+                      {si ? br.secondaryCaptionSi : br.secondaryCaptionEn}
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 

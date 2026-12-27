@@ -2,6 +2,12 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.4] - 2026-12-27
+### Improved
+- Upgraded `public/assets/branch-katuwana.jpg` (`315 KB`, 1344x756) from the old closed-shutter Street View capture to a retouched 2026 sunlit open-storefront photograph of Katuwana Outpatient Dispensary (scuffs, rebar, PVC stub, dangling wires, roof antenna, glass reflections, posters, and adjacent shop clutter removed while preserving the exact building and pixel-faithful 3D Sinhala signboard).
+- Added `public/assets/branch-katuwana-interior.jpg` (`217 KB`, 1344x756), a retouched 2026 photograph of the real Katuwana waiting lounge and glass Ayurvedic medicine dispensing counter (people and clutter cleared for privacy and cleanliness), wired to `/katuwana-dispensary` as its `locationImage`.
+- Added a clean 2-card secondary branch photo strip in the homepage Locations section showcasing `branch-matara-facade.jpg` and `branch-katuwana-interior.jpg` with bilingual captions.
+
 ## [1.5.3] - 2026-12-26
 ### Changed
 - Removed the hero eyebrow pill (`Gampaha Siddhayurveda · Southern Sri Lanka`) from `src/app/page.tsx` for a cleaner dual-script hospital title opening.

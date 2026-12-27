@@ -139,6 +139,9 @@ export const HOSPITAL_SITE = {
       titleEn: 'Matara Main Hospital & Inpatient Unit',
       titleSi: 'මාතර ප්‍රධාන රෝහල සහ නේවාසික ප්‍රතිකාර ඒකකය',
       image: '/assets/branch-matara.jpg',
+      secondaryImage: '/assets/branch-matara-facade.jpg',
+      secondaryCaptionEn: 'Matara Main Hospital · Reception & Inpatient Facade',
+      secondaryCaptionSi: 'මාතර ප්‍රධාන රෝහල · පිළිගැනීමේ සහ නේවාසික පිවිසුම',
       addressEn: 'No. 45, Elawella Road, Matara 81000, Sri Lanka',
       streetAddress: 'No. 45, Elawella Road',
       addressLocality: 'Matara',
@@ -174,6 +177,9 @@ export const HOSPITAL_SITE = {
       titleEn: 'Katuwana Outpatient Dispensary',
       titleSi: 'කටුවන බාහිර රෝගී ප්‍රතිකාර අංශය',
       image: '/assets/branch-katuwana.jpg',
+      secondaryImage: '/assets/branch-katuwana-interior.jpg',
+      secondaryCaptionEn: 'Katuwana Dispensary · Waiting Lounge & Herbal Counter',
+      secondaryCaptionSi: 'කටුවන බෙහෙත් ශාලාව · රැඳී සිටීමේ ශාලාව සහ ඖෂධ කවුළුව',
       addressEn: 'Middeniya Road, Katuwana, Sri Lanka',
       streetAddress: 'Middeniya Road',
       addressLocality: 'Katuwana',
@@ -888,6 +894,7 @@ export const HOSPITAL_SITE = {
         },
       ],
       branchIndex: 1,
+      locationImage: '/assets/branch-katuwana-interior.jpg',
       faqs: [
         {
           qEn: 'Which days is Sithsuwa Katuwana open?',

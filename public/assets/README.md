@@ -22,8 +22,9 @@ To replace any image with a real hospital photograph, save the new file using th
 | `doctor-ajith.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. Ajith Upali Ranaweera) |
 | `doctor-lakshmi.jpg` | Portrait 3:4 | Consultant Physicians section | Installed (real portrait of Dr. D. P. L. N. Nimalsooriya) |
 | `branch-matara.jpg` | Landscape 16:9 | Matara branch & orthopedic cards | Installed (editorial 2026 Matara bridge entrance, freshly washed bridge, wires removed, pixel-exact original signboard) |
-| `branch-matara-facade.jpg` | Landscape 16:9 | Panchakarma Matara location card & GBP | Installed (editorial golden-morning Matara colonial pillars & glass reception facade, clutter removed, exact real building) |
-| `branch-katuwana.jpg` | Landscape 16:9 | Katuwana branch card | Installed (real Google Maps exterior photo with signboard) |
+| `branch-matara-facade.jpg` | Landscape 16:9 | Matara gallery strip, Panchakarma Matara location card & GBP | Installed (editorial golden-morning Matara colonial pillars & glass reception facade, clutter removed, exact real building) |
+| `branch-katuwana.jpg` | Landscape 16:9 | Katuwana branch card, Katuwana hero & GBP | Installed (editorial sunlit 2026 Katuwana open storefront, scuffs/wires/reflections/neighbor clutter removed, pixel-exact 3D Sinhala signboard) |
+| `branch-katuwana-interior.jpg` | Landscape 16:9 | Katuwana gallery strip & Katuwana location card | Installed (editorial Katuwana waiting lounge & glass herbal dispensing counter, clutter and people cleared cleanly) |
 | `sithsuwa-badge.png` | Square 1:1 PNG | Hero emblem crest | Official hospital circular badge (keep transparent background) |
 | `letterhead-emblem.png` | Square 1:1 PNG | Header & footer logo | Official hospital emblem mark (keep transparent background) |
 
