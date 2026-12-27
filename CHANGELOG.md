@@ -2,6 +2,12 @@
 
 Independent Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.5.5] - 2026-12-27
+### Updated
+- Updated physician portraits (`public/assets/doctor-ajith.jpg`, `public/assets/doctor-lakshmi.jpg`) to include natural modern spectacles matching both doctors' real everyday appearance.
+- Removed the 2-card secondary branch photo strip from the homepage Locations section (keeping the clean 2-card primary Matara and Katuwana branch showcase) and removed unused `secondaryImage`/`secondaryCaption*` config fields.
+- Added modular `googleReviewUrl` (`https://g.page/r/CUY1NUoaUH-pEBM/review`) in `src/config/hospital.ts` and a **Google Reviews** button in the homepage footer alongside WhatsApp and Facebook.
+
 ## [1.5.4] - 2026-12-27
 ### Improved
 - Upgraded `public/assets/branch-katuwana.jpg` (`315 KB`, 1344x756) from the old closed-shutter Street View capture to a retouched 2026 sunlit open-storefront photograph of Katuwana Outpatient Dispensary (scuffs, rebar, PVC stub, dangling wires, roof antenna, glass reflections, posters, and adjacent shop clutter removed while preserving the exact building and pixel-faithful 3D Sinhala signboard).
